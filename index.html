@@ -65,7 +65,7 @@ h1 span{display:block;white-space:nowrap}h1 .wd{display:inline-block}h1 em{font-
 .open{margin-top:auto;font:700 .78rem var(--mono);color:var(--y)}
 .feat{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .feat li{display:flex;gap:12px}.feat i{font-style:normal;width:38px;height:38px;flex:0 0 38px;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center}
-.feat b{display:block}.feat span{color:var(--muted);font-size:.88rem}
+.feat b{display:block}.feat div>span{color:var(--muted);font-size:.88rem}
 .chan{display:flex;align-items:center;gap:12px;padding:10px;border:1px dashed var(--line);border-radius:12px;margin-top:10px}
 .chan .av{width:46px;height:46px;flex:0 0 46px;font-size:1.1rem;border-width:2px}
 .chan div:nth-child(2){min-width:0}.chan b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chan small{color:var(--muted)}
@@ -73,13 +73,13 @@ h1 span{display:block;white-space:nowrap}h1 .wd{display:inline-block}h1 em{font-
 .about{color:var(--muted);margin:0}
 .term{background:#030303;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .tb{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#0d0d0d;border-bottom:1px solid var(--line);font:600 .7rem var(--mono);color:var(--muted)}
-.tb i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.tb i:nth-child(2){background:#febc2e}.tb i:nth-child(3){background:#28c840}.tb span{margin-left:8px}
+.tb i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.tb i:nth-child(2){background:#febc2e}.tb i:nth-child(3){background:#28c840}.tb>span{margin-left:8px}
 #tm{height:240px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;font:600 11px/1.5 var(--mono);white-space:pre-wrap;word-break:break-all}
 #tm .caret{width:8px}
 .ts{color:#666}.lg{color:#c77dff}.li{color:#2ee59d}.lw{color:#ff9f43}.le{color:#ff4d4d}.ld{color:var(--y)}.pr{color:#2ee59d}.sy{color:#ff9f43}
 footer{margin-top:30px;padding:0 0 26px;text-align:center;color:var(--muted);font-size:.85rem;display:grid;gap:6px}
 footer b{color:#fff}footer a{color:var(--y)}
-#intro{position:fixed;inset:0;z-index:1000;pointer-events:auto;background:#000;transition:opacity .65s ease}
+#intro{position:fixed;inset:0;z-index:1000;pointer-events:auto;transition:opacity .65s ease}
 #intro.leave{opacity:0;pointer-events:none}
 #intro canvas{width:100%;height:100%;display:block}
 html.intro .build-item{opacity:0!important}
@@ -277,7 +277,7 @@ if("IntersectionObserver" in window){
  if(reduced){overlay.remove();root.classList.add("paint");return;}
 
  let W=innerWidth,H=innerHeight,dpr=1,stopped=false,raf=0;
- const workers=[];
+ const workers=[],boxes=[];
  const status=["CARRY-IN","PAINT CREW","WELDING","CLOCK-OUT"];
  let started=0;
 
@@ -317,6 +317,8 @@ if("IntersectionObserver" in window){
   if(stopped)return;
   ctx.clearRect(0,0,W,H);
   drawWorkers(now);
+  const nt=performance.now();
+  boxes.forEach(b=>{const a=1-(nt-b.t)/1100;if(a<=0)return;ctx.save();ctx.globalAlpha=a*.9;ctx.strokeStyle="#ffd21f";ctx.setLineDash([5,4]);ctx.lineWidth=1.2;ctx.strokeRect(b.x,b.y,b.w,b.h);ctx.restore()});
   const elapsed=(now-started)/1000;
   if(elapsed>1.1){
    ctx.fillStyle="#ffd21f";
@@ -405,10 +407,15 @@ if("IntersectionObserver" in window){
  });
 
  // Start with a completely black screen.
+ scrollTo(0,0);
  root.classList.add("intro");
  root.style.overflow="hidden";
  window.HL=1;
  $("hs").textContent=status[0];
+
+ groups.forEach(g=>{
+  if(g.el.getBoundingClientRect().top>H*1.1){g.skip=true;g.el.classList.add("revealed");g.words.forEach(w=>w.classList.add("revealed"));}
+ });
 
  async function run(){
   await wait(950);
@@ -420,6 +427,7 @@ if("IntersectionObserver" in window){
   // Main heading drops word by word first.
   const heading=document.querySelector("h1");
   if(heading){
+   heading.classList.add("revealed");
    for(const word of heading.querySelectorAll(".build-word")){
     if(stopped||skipRequested)return;
     word.classList.add("revealed");
@@ -432,20 +440,13 @@ if("IntersectionObserver" in window){
   for(const group of groups){
    if(stopped||skipRequested)return;
    const el=group.el;
-   if(el===heading)continue;
+   if(el===heading||group.skip)continue;
 
    el.classList.add("revealed");
    const rect=el.getBoundingClientRect();
 
    // Wireframe construction outline around each visible component.
-   if(rect.width&&rect.height){
-    ctx.save();
-    ctx.strokeStyle="rgba(255,210,31,.8)";
-    ctx.setLineDash([5,4]);
-    ctx.lineWidth=1;
-    ctx.strokeRect(rect.left-3,rect.top-3,rect.width+6,rect.height+6);
-    ctx.restore();
-   }
+   if(rect.width&&rect.height)boxes.push({x:rect.left-3,y:rect.top-3-(el.classList.contains("build-card")?28:0),w:rect.width+6,h:rect.height+6,t:performance.now()});
 
    if(el.matches(".card,.pass,.term,.live,.rail,footer,.bar")){
     await wait(180);
