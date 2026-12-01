@@ -58,13 +58,13 @@ h1 span{display:block;white-space:nowrap}h1 .wd{display:inline-block}h1 em{font-
 .sec{padding-top:34px}
 .sh{display:flex;align-items:baseline;gap:10px;margin:0 0 16px}
 .sh h2{margin:0;font-size:1.7rem;font-weight:800;letter-spacing:-.02em}.sh h2 em{font-style:normal;color:var(--y)}
-.sh span{font:600 .62rem var(--mono);letter-spacing:.14em;color:var(--y)}
+.sh>span{font:600 .62rem var(--mono);letter-spacing:.14em;color:var(--y)}
 .grid{display:grid;gap:14px}
 .card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(#0f0f0f,#050505)}
 .card:active{border-color:var(--y)}
 .tag{width:100%;font:600 .62rem var(--mono);letter-spacing:.14em;color:var(--y);display:flex;justify-content:space-between}
 .tag u{text-decoration:none;color:#2ee59d}
-.pfp{width:132px;height:132px;flex:0 0 auto;font-size:3.2rem;border-width:4px;box-shadow:0 0 38px -8px var(--y)}
+.pfp{width:100%;max-width:340px;height:auto;aspect-ratio:1/1;flex:0 0 auto;border-radius:14px;font-size:4rem;border-width:2px;box-shadow:0 0 38px -12px var(--y)}
 .card h3{margin:2px 0 0;font-size:1.08rem;line-height:1.25;word-break:break-word}.un{color:var(--y);font:600 .8rem var(--mono);word-break:break-all;margin-top:-6px}
 .bio{color:var(--muted);font-size:.88rem;margin:0}
 .open{margin-top:auto;font:700 .78rem var(--mono);color:var(--y)}
@@ -87,6 +87,8 @@ footer b{color:#fff}footer a{color:var(--y)}
 #intro{position:fixed;inset:0;z-index:1000;pointer-events:none;transition:opacity .5s}#intro.leave{opacity:0;pointer-events:none}#intro canvas{width:100%;height:100%;display:block}
 html.intro .a{opacity:0}.a.in{animation:settle .75s cubic-bezier(.2,.8,.2,1) both}
 @keyframes settle{from{opacity:0;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg))}to{opacity:1;transform:none}}
+html.intro .bx:not(.in){border-color:transparent!important;background:transparent!important;box-shadow:none!important}
+.bx{transition:border-color .6s}
 .off *{animation-play-state:paused!important}
 @media(min-width:700px){.wrap{max-width:900px}.links{display:flex}.grid.c2{grid-template-columns:1fr 1fr}h1{font-size:3.4rem}}
 </style>
@@ -196,8 +198,8 @@ function render(){
   const my=$("myPhoto");my.src=`https://t.me/i/userpic/320/${encodeURIComponent(ME.handle.slice(1))}.jpg?v=${Date.now()}`;
   my.onerror=()=>{my.onerror=()=>my.remove();my.src="profile.jpg"};
   $("botGrid").innerHTML=BOTS.map((b,i)=>`<a class="card" href="https://t.me/${encodeURIComponent(b.username)}" target="_blank" rel="noopener">
-    <div class="tag"><span>${p2(i+1)} · ${esc(b.tag)}</span><u>● LIVE</u></div>
     <div class="av pfp">${avImg([b.photo,`https://t.me/i/userpic/320/${encodeURIComponent(b.username)}.jpg`],b.display.trim()[0])}</div>
+    <div class="tag"><span>${p2(i+1)} · ${esc(b.tag)}</span><u>● LIVE</u></div>
     <h3>${esc(b.display)}</h3><div class="un">@${esc(b.username)}</div>
     <p class="bio">${esc(b.bio)}</p><span class="open">Open work order →</span></a>`).join("");
   $("chanList").innerHTML=CHANNELS.map(c=>`<a class="chan" href="https://t.me/${encodeURIComponent(c.username)}" target="_blank" rel="noopener">
@@ -215,7 +217,7 @@ render();
 if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle("off",!e.isIntersecting)}),{rootMargin:"100px"});
   document.querySelectorAll("section,.rail").forEach(e=>io.observe(e))}
 
-/* ===== Entry: blank screen -> crane + workers arrange the real page piece by piece ===== */
+/* ===== Entry: blank -> name falls from the top -> the whole page arranges word by word ===== */
 (function intro(){
   const ov=$("intro"),root=document.documentElement;let dead=false;
   const finish=()=>{dead=true;root.classList.remove("intro");root.classList.add("paint");root.style.overflow="";window.HL=0;ov.remove()};
@@ -225,23 +227,30 @@ if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.for
   const q=x=>document.querySelector(x),qa=x=>[...document.querySelectorAll(x)];
   const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=t=>1-Math.pow(1-cl(t),3);
   root.classList.add("intro");root.style.overflow="hidden";scrollTo(0,0);window.HL=1;$("hs").textContent=ST[0];
-  // split heading into words so they can arrive one by one
-  const h1=q("h1");
-  const split=n=>[...n.childNodes].forEach(c=>{
-    if(c.nodeType===3){const f=document.createDocumentFragment();
-      c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(!t.trim())f.appendChild(document.createTextNode(" "));else{const w=document.createElement("span");w.className="wd";w.textContent=t;f.appendChild(w)}});c.replaceWith(f)}
-    else if(c.nodeType===1)split(c)});
-  qa("h1>span").forEach(split);
-  const wds=[...h1.querySelectorAll(".wd")],it=[];
+  let W=innerWidth,H=innerHeight,ar,br;const it=[];let t=.9;   // first 0.9s: blank screen
   const add=(el,tl,o)=>{el.classList.add("a");it.push(Object.assign({el,tl,t0:tl-.8},o))};
-  add(q(".bar"),.45,{plain:1});add(q(".eyebrow"),.9,{plain:1});
-  wds.forEach((w,i)=>add(w,1.1+i*.22,{word:1,t0:1.1+i*.22-.45}));
-  add(q(".lead"),2.6,{plain:1});add(q(".live"),2.9,{box:1});add(q(".pass"),3.3,{box:1});add(q("#rail1"),3.7,{plain:1});add(q("#bots .sh"),3.85,{plain:1});
-  qa("#bots .card").forEach((c,i)=>add(c,4.1+i*.35,{box:1}));
-  let nb=0;it.forEach(o=>{if(o.box)o.n=++nb});
-  let W,H,ar,br;
+  const split=r=>{const tw=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),L=[];while(tw.nextNode())L.push(tw.currentNode);
+    L.forEach(n=>{if(!n.nodeValue.trim()||n.parentElement.closest(".btn,.live,.av,.chan"))return;const f=document.createDocumentFragment();
+      n.nodeValue.split(/(\s+)/).forEach(x=>{if(!x)return;if(!x.trim())f.appendChild(document.createTextNode(" "));else{const w=document.createElement("span");w.className="wd";w.textContent=x;f.appendChild(w)}});n.replaceWith(f)})};
+  // 1) the name / heading words fall from the top one by one (crane), on a blank screen
+  const h1=q("h1");split(h1);const wds=[...h1.querySelectorAll(".wd")];
+  wds.forEach(w=>{add(w,t,{word:1,crane:1,t0:t-.45});t+=.28});
+  t+=.2;add(q(".bar"),t,{plain:1});t+=.6;
+  // 2) the rest of the page arranges slowly: box first, then each word / part in reading order
+  const parts=el=>{split(el);[...el.querySelectorAll(".wd,.av,.btn,.hz,.acc,.acc i")].forEach(e=>{
+    if(e.getBoundingClientRect().top>H*1.05)return;
+    if(e.matches(".acc")){e.classList.add("bx");it.push({el:e,tl:t,t0:t,plain:1});t+=.15}
+    else if(e.matches(".wd")){add(e,t,{word:1});t+=.045}
+    else{add(e,t,{plain:1});t+=.2}})};
+  let nb=0;
+  const run=el=>{if(!el||el.getBoundingClientRect().top>H-40)return;
+    if(el.matches(".pass,.card")){el.classList.add("bx");it.push({el,tl:t+.8,t0:t,box:1,n:++nb});t+=.9;parts(el)}
+    else if(el.matches(".live")){add(el,t+.8,{box:1,n:++nb});t+=1}
+    else parts(el)};
+  [".eyebrow",".lead",".live",".pass","#bots .sh"].forEach(x=>run(q(x)));qa("#bots .card").forEach(run);
+  const P1=t+.4,P2=P1+1,P3=P2+.8,END=P3+.7;
   function layout(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
-    let prev=W*.15;it.forEach(o=>{if(!o.done)o.r=o.el.getBoundingClientRect();if(o.word){o.px=prev;prev=o.r.left+o.r.width/2}});
+    let prev=W*.15;it.forEach(o=>{if(!o.done)o.r=o.el.getBoundingClientRect();if(o.crane){o.px=prev;prev=o.r.left+o.r.width/2}});
     ar=wds[wds.length-1].getBoundingClientRect();br=q(".pass .btn.y").getBoundingClientRect()}
   layout();addEventListener("resize",layout);document.fonts&&document.fonts.ready.then(layout);
   addEventListener("pointerdown",()=>{if(!dead)finish()},{once:true});
@@ -249,18 +258,18 @@ if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.for
     if(carry){ctx.fillStyle="#c2603a";ctx.fillRect(x-8,y-42,16,10);ctx.fillStyle="#e2855a";ctx.fillRect(x-8,y-42,16,3)}}
   const T0=performance.now();let ph=-1;
   function step(now){
-    const s=(now-T0)/1000,p=s<5?0:s<6?1:s<6.8?2:3;
+    const s=(now-T0)/1000,p=s<P1?0:s<P2?1:s<P3?2:3;
     ctx.clearRect(0,0,W,H);
     if(p!==ph){ph=p;$("hs").textContent=ST[p]}
-    // land each piece (drops / slides into its real place)
-    it.forEach(o=>{if(!o.done&&s>=o.tl){o.done=1;const e=o.el.style,sd=(o.n||0)%2?-1:1;
-      e.setProperty("--x",(o.word?rand(-30,30):sd*rand(120,200)).toFixed(0)+"px");
-      e.setProperty("--y",(o.word?-(o.r.top+90):rand(50,130)).toFixed(0)+"px");
-      e.setProperty("--r",rand(-10,10).toFixed(0)+"deg");o.el.classList.add("in")}});
+    // each piece drops in from the top and settles into its real place
+    it.forEach(o=>{if(!o.done&&s>=o.tl){o.done=1;const e=o.el.style;
+      e.setProperty("--x",(o.word?rand(-24,24):(Math.random()<.5?-1:1)*rand(60,140)).toFixed(0)+"px");
+      e.setProperty("--y",(-(o.r.top+80)).toFixed(0)+"px");
+      e.setProperty("--r",rand(-8,8).toFixed(0)+"deg");o.el.classList.add("in")}});
     ctx.font="600 9px ui-monospace,Menlo,monospace";ctx.textAlign="left";ctx.textBaseline="top";
-    // wireframe boxes + workers carrying bricks
+    // wireframe boxes + workers carrying bricks (cards / pass / live box)
     it.forEach(o=>{
-      if(o.plain||!o.r)return;const r=o.r,age=s-o.tl;if(s<o.t0-.2||age>.7)return;
+      if(o.plain||!o.r||(o.word&&!o.crane))return;const r=o.r,age=s-o.tl;if(s<o.t0-.2||age>.7)return;
       const top=o.word?r.top:Math.max(r.top,50),bot=o.word?r.bottom:Math.min(r.bottom,H-24);if(bot-top<18)return;
       ctx.globalAlpha=age>0?1-age/.7:cl((s-o.t0+.2)/.2);
       ctx.setLineDash([5,4]);ctx.lineWidth=1.2;ctx.strokeStyle="rgba(255,210,31,.7)";ctx.strokeRect(r.left-3,top-3,r.width+6,bot-top+6);ctx.setLineDash([]);
@@ -271,25 +280,25 @@ if("IntersectionObserver"in window){const io=new IntersectionObserver(es=>es.for
         worker(sd+(tx-sd)*a,H-26+(bot-(H-26))*a,age<0,Math.floor(s*9)%2)}
     });
     ctx.globalAlpha=1;
-    // crane brings the current word
-    const aw=it.filter(o=>o.word&&s>=o.t0&&s-o.tl<.8).pop();
+    // crane lowers the current heading word
+    const aw=it.filter(o=>o.crane&&s>=o.t0&&s-o.tl<.8).pop();
     if(aw){const wx=aw.r.left+aw.r.width/2,age=s-aw.tl,tx=aw.px+(wx-aw.px)*ease((s-aw.t0)/.3),hy=age<0?32:22+(aw.r.top-22)*ease(age/.75);
       ctx.fillStyle=Y;ctx.fillRect(tx-14,12,28,10);ctx.strokeStyle="rgba(255,210,31,.9)";ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(tx,22);ctx.lineTo(tx,hy);ctx.stroke();ctx.fillRect(tx-3,hy,6,5)}
-    // floor hazard strip + ambient workers
-    ctx.globalAlpha=cl(s/.6);ctx.fillStyle="#000";ctx.fillRect(0,H-12,W,12);ctx.fillStyle=Y;
+    // floor hazard strip + ambient workers (after the blank start)
+    ctx.globalAlpha=cl((s-1.2)/.6);ctx.fillStyle="#000";ctx.fillRect(0,H-12,W,12);ctx.fillStyle=Y;
     for(let x=-16+(s*16)%16;x<W;x+=16){ctx.beginPath();ctx.moveTo(x,H-6);ctx.lineTo(x+8,H-6);ctx.lineTo(x+3,H-1);ctx.lineTo(x-5,H-1);ctx.fill()}
     for(let i=0;i<4;i++){const dir=i%2?-1:1,x=((s*55*dir+i*97)%(W+60)+W+60)%(W+60)-30;worker(x,H-16,i%2===0,Math.floor(s*8+i)%2)}
     ctx.globalAlpha=1;
     // paint crew: yellow roller sweeps across, "Ankit." turns yellow
-    const pb=ease((s-5)/1);
+    const pb=ease((s-P1)/1);
     if(pb>0&&pb<1){const bx=W*pb;ctx.save();ctx.shadowColor=Y;ctx.shadowBlur=26;ctx.fillStyle=Y;ctx.fillRect(bx-6,0,12,H);ctx.fillStyle="#fff";ctx.fillRect(bx-1,0,2,H);ctx.restore();if(bx>ar.right)root.classList.add("paint")}
     else if(pb>=1)root.classList.add("paint");
     // welding sparks on the main button
     if(p===2){ctx.setLineDash([5,4]);ctx.strokeStyle="rgba(255,210,31,.8)";ctx.strokeRect(br.left-4,br.top-4,br.width+8,br.height+8);ctx.setLineDash([]);ctx.fillStyle=Y;ctx.fillText("BTN · WELD",br.left,br.top-16);
-      for(let k=0;k<16;k++){const t=(s*3+k*.37)%1,sx=br.left+br.width/2+Math.sin(k*12.9)*36*t,sy=br.top+br.height/2-4-t*24+t*t*50;ctx.fillStyle=k%3?Y:"#fff";ctx.globalAlpha=1-t;ctx.fillRect(sx,sy,2.5,2.5)}ctx.globalAlpha=1}
-    if(s>=7)ov.classList.add("leave");
+      for(let k=0;k<16;k++){const u=(s*3+k*.37)%1,sx=br.left+br.width/2+Math.sin(k*12.9)*36*u,sy=br.top+br.height/2-4-u*24+u*u*50;ctx.fillStyle=k%3?Y:"#fff";ctx.globalAlpha=1-u;ctx.fillRect(sx,sy,2.5,2.5)}ctx.globalAlpha=1}
+    if(s>=P3)ov.classList.add("leave");
   }
-  function loop(now){if(dead)return;try{step(now);if((now-T0)/1000<7.6)requestAnimationFrame(loop);else finish()}catch(e){finish()}}
+  function loop(now){if(dead)return;try{step(now);if((now-T0)/1000<END)requestAnimationFrame(loop);else finish()}catch(e){finish()}}
   requestAnimationFrame(loop);
   }catch(e){finish()}
 })();
