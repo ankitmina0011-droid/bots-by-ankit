@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Bots by Ankit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd21f;--card:#0b0b0b;--line:rgba(255,210,31,.22);--muted:#a6a6a6;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000 radial-gradient(ellipse 120% 60% at 0 0,rgba(255,210,31,.10),transparent 60%) no-repeat;color:#fff;font-family:Inter,system-ui,sans-serif;line-height:1.5;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+.hz{height:12px;background:repeating-linear-gradient(-45deg,var(--y) 0 8px,#000 8px 16px)}
+.mono{font-family:var(--mono)}
+.bar{position:relative;padding-top:env(safe-area-inset-top)}
+.hud{position:absolute;left:50%;top:calc(2px + env(safe-area-inset-top));transform:translateX(-50%);height:22px;display:flex;align-items:center;gap:8px;padding:0 12px;border:1.5px solid var(--y);border-radius:11px;background:#000;font:600 10px var(--mono);color:var(--y);white-space:nowrap;z-index:2}
+.hud i{width:7px;height:7px;border-radius:50%;background:#ff4d3d;animation:bl 1s steps(1) infinite}
+.hud em{font-style:normal;color:#fff}
+@keyframes bl{50%{opacity:.2}}
+nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:26px 0 8px}
+.logo{font:800 1.3rem var(--mono);letter-spacing:-.04em}.logo b{color:var(--y)}
+.links{display:none;gap:22px;font-size:.88rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 18px;border-radius:12px;font-weight:700;font-size:.92rem;white-space:nowrap}
+.btn.y{background:var(--y);color:#000;box-shadow:0 8px 26px -8px rgba(255,210,31,.7)}
+.btn.g{border:1px solid rgba(255,255,255,.25);color:#fff}
+.btn.s{padding:9px 14px;font-size:.8rem}
+.eyebrow{font:600 .68rem var(--mono);letter-spacing:.16em;color:var(--y);margin:30px 0 12px}
+h1{font-size:min(8.2vw,3.3rem);line-height:1.1;font-weight:800;letter-spacing:-.035em;margin:0 0 14px}
+h1 span{display:block;white-space:nowrap}h1 .wd{display:inline-block}h1 em{font-style:normal;color:#fff;transition:color .3s}html.paint h1 em{color:var(--y)}
+.lead{color:var(--muted);margin:0;max-width:440px}
+.live{margin-top:18px;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;font:600 .78rem var(--mono);min-height:42px;position:relative}
+.live .d{flex:0 0 8px;height:8px;border-radius:50%;background:#2ee59d;box-shadow:0 0 10px #2ee59d;animation:bl 1.4s infinite}
+.caret{display:inline-block;width:7px;height:1em;background:var(--y);vertical-align:-2px;margin-left:2px;animation:bl .9s steps(1) infinite}
+.tagl{position:absolute;top:-7px;left:10px;background:#000;padding:0 6px;font-size:.58rem;color:rgba(255,210,31,.8)}
+.pass{margin-top:22px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(#101010,#050505)}
+.pb{padding:16px}
+.pt{display:flex;justify-content:space-between;font:600 .62rem var(--mono);letter-spacing:.14em;color:var(--y);margin-bottom:12px}
+.pid{display:flex;align-items:center;gap:14px}
+.av{position:relative;width:76px;height:76px;flex:0 0 76px;border-radius:50%;border:3px solid var(--y);background:#1a1a1a;overflow:hidden;display:grid;place-items:center;font-weight:800;font-size:1.8rem;color:var(--y)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pid b{display:block;font-size:1.15rem}.pid small{display:block;color:var(--muted)}.pid .hd{color:var(--y);font:600 .78rem var(--mono)}
+.acc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;font:600 .62rem var(--mono);letter-spacing:.12em;color:var(--muted)}
+.acc i{flex:0 0 90px;height:22px;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 5px,transparent 5px 8px,#fff 8px 11px,transparent 11px 13px);opacity:.8}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.btns .btn{flex:1 1 140px}
+.rail{position:relative;height:42px;margin:26px 0 0;overflow:hidden;border-bottom:1px solid var(--line)}
+.w{position:absolute;bottom:2px;left:0;width:26px;height:31px;background-size:200% 100%;image-rendering:pixelated;animation:walk var(--t) linear var(--dl) infinite,fr .4s steps(1) infinite}
+@keyframes walk{from{transform:translateX(-40px)}to{transform:translateX(105vw)}}
+@keyframes fr{0%{background-position:0 0}50%{background-position:100% 0}}
+.sec{padding-top:34px}
+.sh{display:flex;align-items:baseline;gap:10px;margin:0 0 16px}
+.sh h2{margin:0;font-size:1.7rem;font-weight:800;letter-spacing:-.02em}.sh h2 em{font-style:normal;color:var(--y)}
+.sh>span{font:600 .62rem var(--mono);letter-spacing:.14em;color:var(--y)}
+.grid{display:grid;gap:14px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:16px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(#0f0f0f,#050505)}
+.card:active{border-color:var(--y)}
+.tag{width:100%;font:600 .62rem var(--mono);letter-spacing:.14em;color:var(--y);display:flex;justify-content:space-between}
+.tag u{text-decoration:none;color:#2ee59d}
+.pfp{width:100%;max-width:340px;height:auto;aspect-ratio:1/1;flex:0 0 auto;border-radius:14px;font-size:4rem;border-width:2px;box-shadow:0 0 38px -12px var(--y)}
+.card h3{margin:2px 0 0;font-size:1.08rem;line-height:1.25;word-break:break-word}.un{color:var(--y);font:600 .8rem var(--mono);word-break:break-all;margin-top:-6px}
+.bio{color:var(--muted);font-size:.88rem;margin:0}
+.open{margin-top:auto;font:700 .78rem var(--mono);color:var(--y)}
+.feat{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.feat li{display:flex;gap:12px}.feat i{font-style:normal;width:38px;height:38px;flex:0 0 38px;border:1px dashed var(--line);border-radius:10px;display:grid;place-items:center}
+.feat b{display:block}.feat span{color:var(--muted);font-size:.88rem}
+.chan{display:flex;align-items:center;gap:12px;padding:10px;border:1px dashed var(--line);border-radius:12px;margin-top:10px}
+.chan .av{width:46px;height:46px;flex:0 0 46px;font-size:1.1rem;border-width:2px}
+.chan div:nth-child(2){min-width:0}.chan b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chan small{color:var(--muted)}
+.chan .btn{margin-left:auto}
+.about{color:var(--muted);margin:0}
+.term{background:#030303;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tb{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#0d0d0d;border-bottom:1px solid var(--line);font:600 .7rem var(--mono);color:var(--muted)}
+.tb i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.tb i:nth-child(2){background:#febc2e}.tb i:nth-child(3){background:#28c840}.tb span{margin-left:8px}
+#tm{height:240px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;font:600 11px/1.5 var(--mono);white-space:pre-wrap;word-break:break-all}
+#tm .caret{width:8px}
+.ts{color:#666}.lg{color:#c77dff}.li{color:#2ee59d}.lw{color:#ff9f43}.le{color:#ff4d4d}.ld{color:var(--y)}.pr{color:#2ee59d}.sy{color:#ff9f43}
+footer{margin-top:30px;padding:0 0 26px;text-align:center;color:var(--muted);font-size:.85rem;display:grid;gap:6px}
+footer b{color:#fff}footer a{color:var(--y)}
+#intro{position:fixed;inset:0;z-index:1000;pointer-events:auto;background:#000;transition:opacity .65s ease}
+#intro.leave{opacity:0;pointer-events:none}
+#intro canvas{width:100%;height:100%;display:block}
+html.intro .build-item{opacity:0!important}
+html.intro .build-item.revealed{opacity:1!important}
+.build-item{transition:opacity .55s ease,transform .65s cubic-bezier(.2,.8,.2,1),border-color .6s}
+.build-word{display:inline-block;opacity:0;transform:translateY(-55px) rotate(-4deg);will-change:transform,opacity}
+.build-word.revealed{animation:wordDrop .62s cubic-bezier(.18,.85,.25,1) forwards}
+@keyframes wordDrop{0%{opacity:0;transform:translateY(-55px) rotate(-4deg)}72%{opacity:1;transform:translateY(5px) rotate(1deg)}100%{opacity:1;transform:translateY(0) rotate(0)}}
+.build-card{transform:translateY(28px) scale(.97)}
+.build-card.revealed{transform:translateY(0) scale(1)}
+.off *{animation-play-state:paused!important}
+@media(min-width:700px){.wrap{max-width:900px}.links{display:flex}.grid.c2{grid-template-columns:1fr 1fr}h1{font-size:3.4rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><canvas></canvas></div>
+<div class="wrap">
+<header class="bar">
+  <div class="hz" style="margin:0 -16px"></div>
+  <div class="hud"><i></i><b id="hs">CARRY-IN</b><span id="ht">00:00</span><em>ON SITE <span id="hn">100</span></em></div>
+  <nav>
+    <a class="logo" href="#top">AK<b>.</b></a>
+    <div class="links"><a href="#bots">Bots</a><a href="#channels">Channels</a><a href="#about">About</a></div>
+    <a class="btn y s" id="navTg" href="#" target="_blank" rel="noopener">Telegram →</a>
+  </nav>
+</header>
+<main id="top">
+  <div class="eyebrow">TELEGRAM BOT CREATOR · BUILDS IN PUBLIC</div>
+  <h1><span>Useful Telegram bots.</span><span>Built by <em>Ankit.</em></span></h1>
+  <p class="lead">Simple, smart bots made to make everyday tasks easier.</p>
+  <div class="live"><span class="tagl">LIVE · ON SITE</span><span class="d"></span><span id="typed"></span><span class="caret"></span></div>
+  <div class="pass">
+    <div class="hz"></div>
+    <div class="pb">
+      <div class="pt"><span>SITE PASS</span><span>NO. 001</span></div>
+      <div class="pid">
+        <div class="av"><span id="myLetter"></span><img id="myPhoto" alt="Ankit"></div>
+        <div><b>Ankit</b><small>Telegram bot creator</small><span class="hd" id="handle"></span></div>
+      </div>
+      <div class="acc"><span>ACCESS: ALL AREAS</span><i></i></div>
+      <div class="btns"><a class="btn y" href="#bots">Explore my bots →</a><a class="btn g" id="ctaTg" href="#" target="_blank" rel="noopener">Join Telegram</a></div>
+    </div>
+  </div>
+  <div class="rail" id="rail1"></div>
+  <section class="sec" id="bots">
+    <div class="sh"><h2>Bots I <em>built</em></h2><span>WORK ORDERS</span></div>
+    <div class="grid c2" id="botGrid"></div>
+  </section>
+  <section class="sec">
+    <div class="grid c2">
+      <div class="card">
+        <div class="tag"><span>CREW · SKILLS</span></div>
+        <div class="sh" style="margin:0"><h2>What I <em>build</em></h2></div>
+        <ul class="feat">
+          <li><i>⚡</i><div><b>Telegram Automation</b><span>Smart bots for everyday use</span></div></li>
+          <li><i>🛠</i><div><b>Useful Tools</b><span>Tools to make life easier</span></div></li>
+          <li><i>🔔</i><div><b>Bot Updates</b><span>Stay connected for updates</span></div></li>
+        </ul>
+      </div>
+      <div class="card" id="channels">
+        <div class="tag"><span>JOIN THE CREW</span></div>
+        <div class="sh" style="margin:0"><h2>Join our <em>channels</em></h2></div>
+        <p class="bio">Latest updates, new bots and important announcements.</p>
+        <div id="chanList"></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="about">
+    <div class="sh"><h2>About <em>me</em></h2><span>SITE NOTES</span></div>
+    <p class="about" id="aboutText"></p>
+  </section>
+  <section class="sec">
+    <div class="sh"><h2>Live <em>terminal</em></h2></div>
+    <div class="term"><div class="tb"><i></i><i></i><i></i><span>termux - ankit@bots:~</span></div><div id="tm"></div></div>
+  </section>
+</main>
+<div class="rail" id="rail2" style="margin-top:34px"></div>
+<footer>
+  <span><b>BOTS BY ANKIT</b> | Telegram Bot Creator</span>
+  <span>© 2026 Ankit. All rights reserved.</span>
+  <a id="footTg" href="#" target="_blank" rel="noopener"></a>
+</footer>
+<div class="hz" style="margin:0 -16px"></div>
+</div>
+<script>
+"use strict";
+
+const ME={name:"Ankit",telegram:"https://t.me/ankit_x_x_1",handle:"@ankit_x_x_1",about:"I build Telegram bots that make everyday tasks easier: group management, music, security and useful tools. Every bot is simple to use and fast to open."};
+const CHANNELS=[
+ {display:"𝐘ᴜᴛᴀ 𝐁ᴏᴛ 𝐇ᴜʙ",username:"yutabothub",photo:"channel-1.jpg"},
+ {display:"𝐋ᴇᴀᴅ 𝐁ʏ 𝐀ɴᴋɪᴛ",username:"X_Ankitsopurts",photo:"channel-2.jpg"}
+];
+const BOTS=[
+ {display:"𝐅𝐑𝐎𝐍𝐓 𝐌𝐄𝐃𝐈𝐀 <||>",username:"Name_style_maker_bot",tag:"TELEGRAM · STYLE",bio:"Make your name stylish ✨ Tons of unique designs, cool fonts & symbols, and ready-made bios.",photo:"name-style.jpg"},
+ {display:"⌁ ᖴ ᴜ s ꭵ ꭷ и",username:"Groupsecurity_xbot",tag:"TELEGRAM · GROUPS",bio:"Fusion is a group management bot that keeps your group clean, safe and organised.",photo:"group-security.jpg"},
+ {display:"𓆩 𝙔𝙐𝙏𝘼 𝙎𝙀𝘾𝙐𝙍𝙄𝙏𝙔 🛡️ 𓆪",username:"Yutasecurebot",tag:"TELEGRAM · SECURITY",bio:"AI-powered content moderator for Telegram groups. Helps keep groups clean and organised.",photo:"yuta-secure.jpg"}
+];
+
+const $=id=>document.getElementById(id);
+const rand=(a,b)=>Math.random()*(b-a)+a;
+const p2=x=>String(x).padStart(2,"0");
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function avImg(srcs,letter){
+ const l=srcs.filter(Boolean).map(esc);
+ return `<span>${esc(letter)}</span><img src="${l[0]||""}" alt="" data-rest="${l.slice(1).join("|")}" onerror="const r=this.dataset.rest?this.dataset.rest.split('|'):[];if(r.length){this.dataset.rest=r.slice(1).join('|');this.src=r[0]}else this.remove()">`;
+}
+
+/* Two-frame pixel worker sprite */
+const PAL={H:"#ffd21f",S:"#f2b27a",K:"#2a1a0a",O:"#ff8a1f",W:"#fff",B:"#27345f"};
+const MAP=["...HHHH...","..HHHHHH..",".HHHHHHHH.","..SSSSSS..","..SKSSKS..","..SSSSSS..","..OOOOOO..",".SOOWWOOS.",".SOOOOOOS.","..OOOOOO.."];
+const LEG=[["..BB..BB..","..BB..BB.."],[".BB....BB.","BB......BB"]];
+function sprite(u){
+ const c=document.createElement("canvas");c.width=20*u;c.height=12*u;
+ const x=c.getContext("2d");
+ for(let f=0;f<2;f++) MAP.concat(LEG[f]).forEach((row,r)=>{
+  for(let i=0;i<10;i++){const k=row[i];if(k!=="."){x.fillStyle=PAL[k];x.fillRect(f*10*u+i*u,r*u,u,u);}}
+ });
+ return c;
+}
+const SPR=sprite(3),SPR_URL=SPR.toDataURL();
+
+function rail(id,n){
+ $(id).innerHTML=Array.from({length:n},(_,i)=>
+  `<i class="w" style="background-image:url(${SPR_URL});--t:${rand(9,16).toFixed(1)}s;--dl:-${rand(0,14).toFixed(1)}s"></i>`
+ ).join("");
+}
+
+function render(){
+ ["navTg","ctaTg","footTg"].forEach(id=>$(id).href=ME.telegram);
+ $("footTg").textContent=ME.handle;
+ $("handle").textContent=ME.handle;
+ $("aboutText").textContent=ME.about;
+ document.title=`Bots by ${ME.name}`;
+ $("myLetter").textContent=ME.name[0].toUpperCase();
+
+ const my=$("myPhoto");
+ my.src=`https://t.me/i/userpic/320/${encodeURIComponent(ME.handle.slice(1))}.jpg`;
+ my.onerror=()=>{my.onerror=()=>my.remove();my.src="profile.jpg";};
+
+ $("botGrid").innerHTML=BOTS.map((b,i)=>`
+  <a class="card build-card" href="https://t.me/${encodeURIComponent(b.username)}" target="_blank" rel="noopener">
+   <div class="av pfp">${avImg([b.photo,`https://t.me/i/userpic/320/${encodeURIComponent(b.username)}.jpg`],b.display.trim()[0])}</div>
+   <div class="tag"><span>${p2(i+1)} · ${esc(b.tag)}</span><u>● LIVE</u></div>
+   <h3>${esc(b.display)}</h3><div class="un">@${esc(b.username)}</div>
+   <p class="bio">${esc(b.bio)}</p><span class="open">Open work order →</span>
+  </a>`).join("");
+
+ $("chanList").innerHTML=CHANNELS.map(c=>`
+  <a class="chan" href="https://t.me/${encodeURIComponent(c.username)}" target="_blank" rel="noopener">
+   <div class="av">${avImg([c.photo,`https://t.me/i/userpic/320/${encodeURIComponent(c.username)}.jpg`],c.display[0])}</div>
+   <div><b>${esc(c.display)}</b><small>@${esc(c.username)}</small></div><span class="btn y s">Join →</span>
+  </a>`).join("");
+
+ rail("rail1",7);rail("rail2",6);
+
+ const lines=[
+  ...BOTS.map(b=>`Building ${b.display} · @${b.username}`),
+  ...CHANNELS.map(c=>`Posting updates to @${c.username}`),
+  "Shipping the next release…"
+ ];
+ const el=$("typed");let li=0,ci=0,del=false;
+ (function tick(){
+  const L=lines[li];
+  if(!del){el.textContent=L.slice(0,++ci);if(ci===L.length){del=true;return setTimeout(tick,1600);}return setTimeout(tick,45);}
+  el.textContent=L.slice(0,--ci);
+  if(!ci){del=false;li=(li+1)%lines.length;return setTimeout(tick,300);}
+  setTimeout(tick,20);
+ })();
+
+ const ST=["CARRY-IN","PAINT CREW","WELDING","CLOCK-OUT"];let t=0;
+ setInterval(()=>{
+  t++;
+  if(!window.HL) $("hs").textContent=ST[Math.floor(t/6)%4];
+  $("ht").textContent=p2(Math.floor(t/60)%60)+":"+p2(t%60);
+  $("hn").textContent=String(Math.round(rand(90,100))).padStart(3,"0");
+ },1000);
+}
+render();
+
+/* Pause decorative motion when sections are far off-screen */
+if("IntersectionObserver" in window){
+ const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+  e.target.classList.toggle("off",!e.isIntersecting);
+ }),{rootMargin:"100px"});
+ document.querySelectorAll("section,.rail").forEach(el=>io.observe(el));
+}
+
+/* ===== FULL PAGE CONSTRUCTION INTRO ===== */
+(function intro(){
+ const overlay=$("intro"),root=document.documentElement,canvas=overlay.querySelector("canvas");
+ const ctx=canvas.getContext("2d");
+ const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ if(reduced){overlay.remove();root.classList.add("paint");return;}
+
+ let W=innerWidth,H=innerHeight,dpr=1,stopped=false,raf=0;
+ const workers=[];
+ const status=["CARRY-IN","PAINT CREW","WELDING","CLOCK-OUT"];
+ let started=0;
+
+ function resize(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+ }
+ resize();addEventListener("resize",resize);
+
+ function makeWorkers(){
+  workers.length=0;
+  for(let i=0;i<8;i++) workers.push({
+   x:Math.random()*W,y:Math.random()*H,
+   speed:25+Math.random()*55,phase:Math.random()*10,
+   carrying:i%2===0,scale:.8+Math.random()*.35
+  });
+ }
+ makeWorkers();
+
+ function drawWorkers(now){
+  ctx.save();
+  workers.forEach(w=>{
+   w.x+=w.speed/60;
+   if(w.x>W+45){w.x=-40;w.y=45+Math.random()*Math.max(80,H-100);}
+   const f=Math.floor(now/220+w.phase)%2;
+   ctx.drawImage(SPR,f*30,0,30,36,w.x,w.y,26*w.scale,31*w.scale);
+   if(w.carrying){
+    ctx.fillStyle="#ffd21f";
+    ctx.fillRect(w.x+5*w.scale,w.y-8*w.scale,14*w.scale,7*w.scale);
+   }
+  });
+  ctx.restore();
+ }
+
+ function animateWorkers(now){
+  if(stopped)return;
+  ctx.clearRect(0,0,W,H);
+  drawWorkers(now);
+  const elapsed=(now-started)/1000;
+  if(elapsed>1.1){
+   ctx.fillStyle="#ffd21f";
+   ctx.globalAlpha=.8;
+   for(let x=-16+(elapsed*16)%16;x<W;x+=16){
+    ctx.beginPath();ctx.moveTo(x,H-7);ctx.lineTo(x+8,H-7);
+    ctx.lineTo(x+3,H-1);ctx.lineTo(x-5,H-1);ctx.fill();
+   }
+   ctx.globalAlpha=1;
+  }
+  raf=requestAnimationFrame(animateWorkers);
+ }
+
+ function wrapWords(element){
+  if(!element||element.dataset.wordsDone)return;
+  const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode()){
+   const node=walker.currentNode;
+   if(!node.nodeValue.trim())continue;
+   if(node.parentElement.closest("script,style,.btn,.av,.caret,.tagl"))continue;
+   nodes.push(node);
+  }
+  nodes.forEach(node=>{
+   const fragment=document.createDocumentFragment();
+   node.nodeValue.split(/(\s+)/).forEach(part=>{
+    if(!part)return;
+    if(!part.trim()){fragment.appendChild(document.createTextNode(part));return;}
+    const span=document.createElement("span");
+    span.className="build-word";span.textContent=part;
+    fragment.appendChild(span);
+   });
+   node.replaceWith(fragment);
+  });
+  element.dataset.wordsDone="1";
+ }
+
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ let skipRequested=false;
+
+ function revealNow(){
+  if(stopped)return;
+  skipRequested=true;
+  document.querySelectorAll(".build-word,.build-item").forEach(el=>el.classList.add("revealed"));
+  finish();
+ }
+
+ function finish(){
+  if(stopped)return;
+  stopped=true;cancelAnimationFrame(raf);
+  root.classList.remove("intro");
+  root.classList.add("paint");
+  root.style.overflow="";
+  window.HL=0;
+  overlay.classList.add("leave");
+  setTimeout(()=>overlay.remove(),700);
+ }
+
+ overlay.addEventListener("pointerdown",revealNow,{once:true});
+ overlay.addEventListener("keydown",e=>{if(e.key==="Escape"||e.key===" "){e.preventDefault();revealNow();}});
+ overlay.tabIndex=0;
+
+ // Build the sequence from the top of the page to the footer.
+ const sequence=[
+  ".bar",".eyebrow","h1",".lead",".live",".pass","#rail1",
+  "#bots .sh","#botGrid .card",
+  ".sec .grid > .card",
+  "#about .sh","#aboutText",
+  ".term","#rail2","footer"
+ ];
+
+ const groups=[];
+ sequence.forEach(selector=>{
+  document.querySelectorAll(selector).forEach(el=>{
+   if(groups.some(g=>g.el===el))return;
+   groups.push({el,words:[]});
+  });
+ });
+
+ groups.forEach(group=>{
+  const el=group.el;
+  el.classList.add("build-item");
+  if(el.matches(".card,.pass,.term,.live,.rail,.bar,footer"))el.classList.add("build-card");
+  wrapWords(el);
+  group.words=[...el.querySelectorAll(".build-word")];
+ });
+
+ // Start with a completely black screen.
+ root.classList.add("intro");
+ root.style.overflow="hidden";
+ window.HL=1;
+ $("hs").textContent=status[0];
+
+ async function run(){
+  await wait(950);
+  if(stopped)return;
+
+  started=performance.now();
+  raf=requestAnimationFrame(animateWorkers);
+
+  // Main heading drops word by word first.
+  const heading=document.querySelector("h1");
+  if(heading){
+   for(const word of heading.querySelectorAll(".build-word")){
+    if(stopped||skipRequested)return;
+    word.classList.add("revealed");
+    await wait(230);
+   }
+  }
+
+  // Reveal each section and its words in reading order.
+  let count=0;
+  for(const group of groups){
+   if(stopped||skipRequested)return;
+   const el=group.el;
+   if(el===heading)continue;
+
+   el.classList.add("revealed");
+   const rect=el.getBoundingClientRect();
+
+   // Wireframe construction outline around each visible component.
+   if(rect.width&&rect.height){
+    ctx.save();
+    ctx.strokeStyle="rgba(255,210,31,.8)";
+    ctx.setLineDash([5,4]);
+    ctx.lineWidth=1;
+    ctx.strokeRect(rect.left-3,rect.top-3,rect.width+6,rect.height+6);
+    ctx.restore();
+   }
+
+   if(el.matches(".card,.pass,.term,.live,.rail,footer,.bar")){
+    await wait(180);
+   }
+
+   for(const word of group.words){
+    if(stopped||skipRequested)return;
+    word.classList.add("revealed");
+    await wait(el.matches("h1")?220:42);
+   }
+
+   count++;
+   if(count%3===0){
+    $("hs").textContent=status[Math.min(3,Math.floor(count/4))];
+   }
+   await wait(110);
+  }
+
+  if(stopped||skipRequested)return;
+
+  // Final yellow paint sweep across the screen.
+  $("hs").textContent="PAINT CREW";
+  const start=performance.now(),duration=950;
+  await new Promise(resolve=>{
+   function sweep(now){
+    if(stopped){resolve();return;}
+    const p=Math.min(1,(now-start)/duration);
+    const x=-20+(W+40)*p;
+    ctx.save();
+    ctx.fillStyle="rgba(255,210,31,.13)";
+    ctx.fillRect(0,0,x,H);
+    ctx.fillStyle="#ffd21f";
+    ctx.shadowColor="#ffd21f";ctx.shadowBlur=22;
+    ctx.fillRect(x-5,0,10,H);
+    ctx.restore();
+    if(p<1)requestAnimationFrame(sweep);else resolve();
+   }
+   requestAnimationFrame(sweep);
+  });
+
+  if(!stopped){
+   $("hs").textContent="CLOCK-OUT";
+   await wait(550);
+   finish();
+  }
+ }
+ run().catch(finish);
+})();
+
+/* ===== LIVE TERMINAL SIMULATION ===== */
+(function(){
+ const b=$("tm"),sl=ms=>new Promise(r=>setTimeout(r,ms));
+ const n=(a,c)=>Math.round(rand(a,c)),pick=a=>a[Math.floor(Math.random()*a.length)];
+ const cur=document.createElement("div"),caret=document.createElement("span");
+ caret.className="caret";cur.appendChild(caret);b.appendChild(cur);
+ const sp=(p,c,t)=>{const s=document.createElement("span");if(c)s.className=c;s.textContent=t;p.appendChild(s);return s;};
+ const row=()=>{const d=document.createElement("div");b.insertBefore(d,cur);while(b.children.length>14)b.removeChild(b.firstChild);return d;};
+ async function sh(cmd){
+  const d=row();sp(d,"pr","$ ");const t=sp(d,"","");
+  cur.style.display="none";d.appendChild(caret);
+  for(const ch of cmd){t.textContent+=ch;await sl(rand(30,80));}
+  caret.remove();cur.appendChild(caret);cur.style.display="";
+ }
+ function log(lv,lg,m){
+  const d=row(),t=new Date();
+  sp(d,"ts",`${p2(t.getHours())}:${p2(t.getMinutes())}:${p2(t.getSeconds())} `);
+  sp(d,"l"+lv,{i:"INFO ",w:"WARN ",e:"ERR  ",d:"DEBUG "}[lv]+" ");
+  sp(d,"lg",lg+" ");sp(d,"","- "+m);
+ }
+ const NM=["rahul_77","aman.dev","priya_k","vikas01"];
+ const SG=["Kesariya","Heeriye","Tum Hi Ho"];
+ const chat=()=>"-100"+n(1e9,1.9e9),uid=()=>n(1e8,9e8);
+ const L=[
+  ()=>log("i","bot.handlers",`/start from ${uid()} (@${pick(NM)})`),
+  ()=>log("i","bot.handlers",`reply sent in ${n(60,240)}ms chat=${chat()}`),
+  ()=>log("i","moderation",`content_score=${rand(.01,.12).toFixed(2)} -> clean`),
+  ()=>log("w","moderation",`content_score=${rand(.86,.99).toFixed(2)} -> flagged`),
+  ()=>log("i","bot.music",`queued "${pick(SG)}" chat=${chat()}`),
+  ()=>log("w","pyrogram",`FloodWait: sleeping ${n(2,9)}s`),
+  ()=>log("e","pyrogram",`TimeoutError, retrying (${n(1,3)}/5)`),
+  ()=>log("i","pyrogram","reconnected to DC2"),
+  ()=>log("d","db.mongo",`find_one users ${n(2,14)}ms`)
+ ];
+ (async()=>{
+  for(;;){
+   await sh("python3 bot.py");
+   log("i","pyrogram","Started bot @Yutasecurebot");
+   await sl(400);
+   log("i","pyrogram",`Connected to DC2 (ping ${n(25,90)}ms)`);
+   await sl(500);
+   for(let i=n(14,22);i>0;i--){pick(L)();await sl(rand(300,1000));}
+   sp(row(),"sy","^C KeyboardInterrupt - bot stopped");
+   await sl(900);
+  }
+ })();
+})();
+</script>
+</body>
+</html>
