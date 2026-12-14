@@ -22,6 +22,7 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui
 a{color:inherit;text-decoration:none}
 button,a{-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible,.info-row:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+[hidden]{display:none!important}
 #ambient{contain:strict;position:fixed;inset:0;z-index:-3;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#102a53 0%,#081326 42%,#050914 78%)}
 #ambient:before,#ambient:after{content:"";position:absolute;width:75vw;height:75vw;min-width:560px;min-height:560px;border-radius:50%;opacity:.30;will-change:transform}
 #ambient:before{left:-28%;top:-30%;background:radial-gradient(circle,rgba(22,126,255,.85),rgba(25,70,180,.15) 48%,transparent 70%);animation:blueDrift 19s ease-in-out infinite alternate}
@@ -39,8 +40,6 @@ button:focus-visible,a:focus-visible,.info-row:focus-visible{outline:2px solid v
 header{position:sticky;top:0;z-index:20;background:rgba(5,9,20,.9);border-bottom:1px solid rgba(92,167,255,.12)}
 nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:70px}
 .logo{font:900 22px var(--mono);letter-spacing:-2px}.logo b{color:var(--cyan)}
-.navlinks{display:none;gap:22px;color:var(--muted);font-size:13px}
-.navlinks a{transition:color .2s}.navlinks a:hover{color:var(--cyan)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 17px;border-radius:12px;font-size:13px;font-weight:800;border:0;font-family:inherit;transition:transform .22s var(--ease),box-shadow .22s,border-color .22s;cursor:pointer}
 .btn:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(30,140,255,.22)}
 .btn-primary{color:#03101e;background:linear-gradient(110deg,#69eaff,#388cff 58%,#9c83ff);box-shadow:0 8px 30px rgba(42,148,255,.24)}
@@ -53,7 +52,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:14px;min-h
 .eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 16px;color:var(--cyan);font:500 10px var(--mono);letter-spacing:2px}
 h1{margin:0;font-size:clamp(42px,8.5vw,82px);line-height:.99;letter-spacing:-.075em;font-weight:900;perspective:1000px}
 h1 span{display:block;width:fit-content;transform-origin:0 50%}
-h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,#fff,var(--cyan),#8daaff,var(--purple));background-clip:text;-webkit-background-clip:text}
+h1 em{font-style:normal;text-shadow:none;color:transparent;background:linear-gradient(90deg,#fff,var(--cyan),#8daaff,var(--purple));background-clip:text;-webkit-background-clip:text}
 .lead{max-width:560px;color:#b0bfd4;font-size:15px;margin:20px 0 0}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .live-line{display:flex;align-items:center;gap:10px;margin-top:22px;color:#c6d7ed;font:11px var(--mono)}
@@ -68,16 +67,12 @@ h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,#fff,
 .float-word{position:absolute;color:rgba(122,205,255,.75);font:10px var(--mono);letter-spacing:1px;animation:wordFloat 7s ease-in-out infinite}
 .float-word.w1{top:8%;left:3%}.float-word.w2{right:0;top:23%;animation-delay:-2s}.float-word.w3{bottom:7%;left:7%;animation-delay:-4s}
 @keyframes wordFloat{50%{transform:translateY(-13px);opacity:.45}}
-.section{padding-top:58px}
-.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 18px}
-.section-head h2{margin:0;font-size:clamp(25px,5vw,34px);font-weight:900;letter-spacing:-1.6px}
-.section-head h2 em{font-style:normal;color:var(--cyan)}
-.section-head>span{color:#7dbdff;font:500 9px var(--mono);letter-spacing:1.4px}
-.grid{display:grid;gap:14px}
+.section{padding-top:40px}
 .card{position:relative;display:flex;flex-direction:column;gap:11px;padding:17px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(15,31,55,.84),rgba(6,13,27,.88));box-shadow:0 14px 38px rgba(0,0,0,.14);transition:transform .28s var(--ease),border-color .28s,box-shadow .28s;overflow:hidden}
 .card:before{content:"";position:absolute;inset:-1px;background:linear-gradient(120deg,transparent 20%,rgba(80,185,255,.09),transparent 65%);transform:translateX(-120%);transition:transform .7s;pointer-events:none}
 .card:hover{transform:translateY(-5px);border-color:rgba(79,197,255,.55);box-shadow:0 18px 48px rgba(10,95,190,.16)}
 .card:hover:before{transform:translateX(120%)}
+.grid{display:grid;gap:14px}
 .card-tag{display:flex;justify-content:space-between;gap:12px;color:#80caff;font:500 9px var(--mono);letter-spacing:1px}
 .live-state{color:#4af0b0}
 .bot-avatar{width:100%;aspect-ratio:1/1;border-radius:13px;border:1px solid rgba(96,185,255,.25);overflow:hidden;background:radial-gradient(circle at 50% 20%,rgba(49,144,255,.25),rgba(9,18,35,.9) 70%);display:grid;place-items:center;color:var(--cyan);font:800 38px var(--mono)}
@@ -86,28 +81,21 @@ h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,#fff,
 .username{margin-top:-7px;color:var(--cyan);font:500 11px var(--mono);overflow-wrap:anywhere}
 .bio{margin:0;color:var(--muted);font-size:12px}
 .open-work{margin-top:auto;padding-top:5px;color:var(--cyan);font:500 11px var(--mono)}
-/* Bots list (compact rows) */
 .bot-row{flex-direction:row;align-items:center;gap:14px}
 .bot-row .bot-avatar{width:62px;flex:0 0 62px;font-size:22px;border-radius:14px}
 .bot-row-info{display:flex;flex-direction:column;gap:3px;min-width:0}
 .bot-row-info b{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
 .bot-row .username{margin:0}
 .bot-row .open-work{margin:0;padding:0}
-.feature-list{display:grid;gap:15px;width:100%;margin:0;padding:0;list-style:none}
-.feature-list li{display:flex;gap:12px;align-items:flex-start}
-.feature-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border:1px solid rgba(97,184,255,.28);border-radius:12px;background:rgba(24,80,130,.2);font-style:normal}
-.feature-list b{display:block;font-size:13px}.feature-list span{color:var(--muted);font-size:11px}
-.channel{display:flex;align-items:center;gap:10px;width:100%;margin-top:9px;padding:10px;border:1px solid rgba(93,166,255,.2);border-radius:12px;background:rgba(7,16,32,.38);text-align:left;transition:border-color .2s,transform .2s}
+.channel{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:1px solid rgba(93,166,255,.2);border-radius:12px;background:rgba(7,16,32,.38);text-align:left;transition:border-color .2s,transform .2s}
 .channel:hover{border-color:rgba(70,220,255,.55);transform:translateX(3px)}
 .channel .avatar{display:grid;place-items:center;width:43px;height:43px;flex:0 0 43px;border-radius:13px;background:linear-gradient(145deg,#174e87,#18244c);color:#dffaff;font-weight:900}
 .channel-info{min-width:0;flex:1}
 .channel-info b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
 .channel-info small{color:var(--muted);font:10px var(--mono)}
 .channel .btn{flex:0 0 auto}
-/* Source code */
-.src-list{display:grid;gap:9px;margin-top:4px}
-.src-list[hidden]{display:none}
-.src-item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid rgba(93,166,255,.22);border-radius:12px;background:rgba(7,16,32,.42);animation:srcIn .45s var(--ease) both;transition:border-color .2s,transform .2s}
+.src-list{display:grid;gap:9px}
+.src-item{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid rgba(93,166,255,.22);border-radius:12px;background:rgba(7,16,32,.42);animation:srcIn .45s var(--ease) both;transition:border-color .2s,transform .2s}
 .src-item:nth-child(2){animation-delay:.08s}.src-item:nth-child(3){animation-delay:.16s}
 .src-item:hover{border-color:rgba(70,220,255,.6);transform:translateX(4px)}
 .src-n{color:var(--cyan);font:500 11px var(--mono)}
@@ -115,27 +103,36 @@ h1 em{font-style:normal;color:transparent;background:linear-gradient(90deg,#fff,
 .src-item small{color:var(--muted);font:10px var(--mono);overflow-wrap:anywhere}
 .src-item b{color:var(--cyan)}
 @keyframes srcIn{from{opacity:0;transform:translateY(12px)}}
-/* About (tap to reveal) */
 .info-list{display:grid;gap:9px}
 .info-row{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid rgba(93,166,255,.2);border-radius:12px;background:rgba(7,16,32,.42);transition:border-color .2s,background .2s}
 .info-row.tap{cursor:pointer}
 .info-row.tap:hover,.info-row.open{border-color:rgba(70,220,255,.55);background:rgba(14,40,72,.5)}
 .info-row .k{flex:0 0 112px;color:#80caff;font:500 11px var(--mono);letter-spacing:.8px;text-transform:uppercase}
-.info-row .v{flex:1;min-width:0;font-size:14px;font-weight:600;overflow-wrap:anywhere;font-family:"Noto Sans Math","Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols",Inter,system-ui,sans-serif}
+.info-row .v{flex:1;min-width:0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
 .info-row .v.hint{color:#7f91aa;font-weight:500;font-size:12px}
 .info-row .v.shown{color:#fff;animation:srcIn .35s var(--ease) both}
 .info-row .v a{color:var(--cyan)}
+.info-row .v.fancy.shown{font-weight:400}
 .chev{color:var(--cyan);font-style:normal;font-size:18px;transition:transform .25s}
 .info-row.open .chev{transform:rotate(90deg)}
-.meter-panel{padding:19px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(15,31,55,.84),rgba(6,13,27,.9))}
-.meter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 15px;margin-top:22px}
-.meter{min-width:0}.meter-top{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font:500 10px var(--mono);letter-spacing:.7px}
-.meter-top span:first-child{color:#dceaff}.meter-top span:last-child{color:var(--cyan)}
-.meter-track{height:7px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#17243a}
-.meter-fill{height:100%;width:var(--value);border-radius:10px;background:linear-gradient(90deg,#278bff,var(--cyan),#a18aff);box-shadow:0 0 12px rgba(71,190,255,.3);transform-origin:left;animation:meterLoad 1.7s var(--ease) both}
-@keyframes meterLoad{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.meter-note{margin:18px 0 0;color:#7f91aa;font:10px var(--mono)}
-footer{display:grid;justify-items:center;gap:8px;margin-top:58px;padding:30px 0 90px;text-align:center;color:var(--muted);font-size:11px;border-top:1px solid rgba(92,167,255,.13)}
+/* name font: no forced bold / custom font so the phone's own fallback fonts draw every symbol */
+.fancy{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;font-weight:400;font-synthesis:none;letter-spacing:normal;line-height:1.8}
+
+/* Front page options */
+.opt{flex-direction:row;align-items:center;gap:14px;padding:18px}
+.opt-icon{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border:1px solid rgba(97,184,255,.28);border-radius:14px;background:rgba(24,80,130,.22);font-size:20px;color:var(--cyan);font-family:var(--mono);font-weight:700}
+.opt b{flex:1;font-size:17px;letter-spacing:-.3px}
+.opt i{color:var(--cyan);font-style:normal;font-size:20px;transition:transform .25s}
+.opt:hover i{transform:translateX(5px)}
+/* Opened page */
+.view{padding:30px 0 60px;animation:srcIn .45s var(--ease) both}
+.view-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.back{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:1px solid rgba(105,190,255,.35);border-radius:12px;background:rgba(12,27,50,.55);color:#eaf7ff;font-size:12px;font-weight:800;transition:border-color .2s,transform .2s}
+.back:hover{border-color:rgba(70,220,255,.6);transform:translateX(-3px)}
+.view-head h2{margin:0;font-size:clamp(25px,5vw,34px);font-weight:900;letter-spacing:-1.6px}
+.view-head h2 em{font-style:normal;color:var(--cyan)}
+
+footer{display:grid;justify-items:center;gap:8px;margin-top:40px;padding:30px 0 30px;text-align:center;color:var(--muted);font-size:11px;border-top:1px solid rgba(92,167,255,.13)}
 .footer-signature{display:flex;align-items:center;justify-content:center;gap:14px;margin:5px 0 2px;color:#fff;font:900 clamp(28px,7vw,43px) var(--mono);letter-spacing:-2px}
 .footer-signature .name{color:var(--cyan)}
 .orbit{position:relative;display:inline-grid;place-items:center;width:48px;height:48px;border:1px solid var(--line);border-radius:50%;color:var(--cyan);font-size:20px}
@@ -143,31 +140,33 @@ footer{display:grid;justify-items:center;gap:8px;margin-top:58px;padding:30px 0 
 footer b{color:#fff}footer a{color:var(--cyan)}
 .bottom-glow{height:2px;background:linear-gradient(90deg,transparent,var(--blue),var(--cyan),var(--purple),transparent)}
 
-/* ===== Opening animation (like the reference video) ===== */
-/* hidden until the script starts the sequence */
+/* ===== Opening animation (reference video) ===== */
 .pre .intro-word,.pre .rise-in,.pre header,.pre .topline{opacity:0}
-/* 3D words fly in from far away with motion blur and settle into the heading */
 .js-ready .eyebrow.intro-word{opacity:0;animation:wordIn .8s var(--ease) .3s forwards}
-.js-ready h1 .intro-word{opacity:0;will-change:transform,filter,opacity;animation:flyIn 1.35s cubic-bezier(.16,.8,.24,1) forwards}
+/* thick metallic 3D letters that fly in from far away, then settle into the flat heading */
+.js-ready h1 .intro-word{opacity:0;will-change:transform,filter,opacity;animation:flyIn 1.5s cubic-bezier(.16,.8,.24,1) forwards}
 .js-ready h1 .intro-word:nth-child(1){--fx:-75vw;--fy:-14vh;--fr:-75deg;animation-delay:.5s}
 .js-ready h1 .intro-word:nth-child(2){--fx:-60vw;--fy:16vh;--fr:-60deg;animation-delay:.78s}
 .js-ready h1 .intro-word:nth-child(3){--fx:85vw;--fy:-6vh;--fr:70deg;animation-delay:1.06s}
 .js-ready .rise-in{opacity:0;transform:translateY(58px) scale(.97);animation:riseIn .85s var(--ease) forwards}
-.js-ready .rise-in.delay-1{animation-delay:1.7s}
-.js-ready .rise-in.delay-2{animation-delay:1.95s}
-.js-ready .rise-in.delay-3{animation-delay:2.15s}
-.js-ready header,.js-ready .topline{animation:headIn .9s var(--ease) 1.3s backwards}
+.js-ready .rise-in.delay-1{animation-delay:1.8s}
+.js-ready .rise-in.delay-2{animation-delay:2.05s}
+.js-ready .rise-in.delay-3{animation-delay:2.25s}
+.js-ready header,.js-ready .topline{animation:headIn .9s var(--ease) 1.4s backwards}
 @keyframes wordIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @keyframes flyIn{
-  0%{opacity:0;transform:translate3d(var(--fx),var(--fy),-1100px) rotateY(var(--fr)) rotateZ(-8deg);filter:blur(22px)}
-  55%{opacity:1;filter:blur(6px)}
-  100%{opacity:1;transform:translate3d(0,0,0) rotateY(0) rotateZ(0);filter:blur(0)}
+  0%{opacity:0;color:#dbe6f7;transform:translate3d(var(--fx),var(--fy),-1100px) rotateY(var(--fr)) rotateZ(-8deg);filter:blur(22px);
+     text-shadow:1px 1px 0 #6d82a6,2px 2px 0 #62769a,3px 3px 0 #576a8e,4px 4px 0 #4c5e82,5px 5px 0 #415276,6px 6px 0 #36466a,7px 7px 0 #2c3b5e,8px 8px 0 #223052,9px 9px 0 #192546,10px 10px 18px rgba(0,0,0,.55)}
+  50%{opacity:1;filter:blur(5px)}
+  72%{color:#dbe6f7;text-shadow:1px 1px 0 #6d82a6,2px 2px 0 #62769a,3px 3px 0 #576a8e,4px 4px 0 #4c5e82,5px 5px 0 #415276,6px 6px 0 #36466a,7px 7px 0 #2c3b5e,8px 8px 0 #223052,9px 9px 0 #192546,10px 10px 18px rgba(0,0,0,.55)}
+  100%{opacity:1;color:#f3f7ff;transform:translate3d(0,0,0) rotateY(0) rotateZ(0);filter:blur(0);
+     text-shadow:0 0 0 transparent,0 0 0 transparent,0 0 0 transparent,0 0 0 transparent,0 0 0 transparent,0 0 0 transparent,0 0 0 transparent,0 0 0 transparent,0 0 0 transparent,0 0 0 transparent}
 }
 @keyframes riseIn{to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes headIn{from{opacity:0;transform:translateY(-16px)}}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:800;pointer-events:none}
-.debris{position:fixed;left:0;top:0;z-index:700;pointer-events:none;font:900 64px Inter,sans-serif;letter-spacing:-.05em;line-height:1;color:transparent;background:linear-gradient(160deg,#fff 0%,#9fb4d6 45%,#33466a 100%);-webkit-background-clip:text;background-clip:text;opacity:0;will-change:transform,opacity,filter}
-.debris.pill{font:700 13px var(--mono);letter-spacing:0;padding:9px 14px;border:1px solid rgba(120,200,255,.6);border-radius:12px;background:rgba(10,25,50,.7);-webkit-background-clip:border-box;background-clip:border-box;color:#dff6ff}
+.debris{position:fixed;left:0;top:0;z-index:700;pointer-events:none;font:900 64px Inter,sans-serif;letter-spacing:-.05em;line-height:1;color:#cdd9ee;text-shadow:1px 1px 0 #6d82a6,2px 2px 0 #62769a,3px 3px 0 #576a8e,4px 4px 0 #4c5e82,5px 5px 0 #415276,6px 6px 0 #36466a,7px 7px 0 #2c3b5e,8px 8px 0 #223052;opacity:0;will-change:transform,opacity,filter}
+.debris.pill{font:700 13px var(--mono);letter-spacing:0;padding:9px 14px;border:1px solid rgba(120,200,255,.6);border-radius:12px;background:rgba(10,25,50,.7);color:#dff6ff;text-shadow:none}
 .spark{position:fixed;bottom:26px;z-index:-1;pointer-events:none;font-size:30px;color:rgba(190,215,255,.55);animation:twinkle 3.4s ease-in-out infinite}
 .spark.s1{right:4%}.spark.s2{left:4%;animation-delay:-1.7s}
 @keyframes twinkle{50%{opacity:.25;transform:scale(.8) rotate(20deg)}}
@@ -175,41 +174,30 @@ footer b{color:#fff}footer a{color:var(--cyan)}
   .js-ready h1 .intro-word,.js-ready .eyebrow.intro-word,.js-ready .rise-in{animation-duration:.01s;animation-delay:0s!important}
 }
 
-/* Light running around the whole page */
 .edge-ring{position:fixed;inset:0;z-index:900;pointer-events:none;overflow:hidden;padding:3px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude}
 .edge-ring:before{content:"";position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:conic-gradient(from 0deg,transparent 0 62%,rgba(37,140,255,.25) 72%,rgba(37,140,255,.7) 90%,#2f9bff 99%,transparent 100%);animation:edgeSpin 6s linear infinite;will-change:transform}
 @keyframes edgeSpin{to{transform:rotate(360deg)}}
-/* Snowfall behind the page */
 #snow{position:absolute;inset:0;width:100%;height:100%}
 
-/* Profile card */
 .pfp{display:grid;place-items:center;width:108px;height:108px;margin:6px auto 16px;border-radius:50%;overflow:hidden;color:#e9fbff;font:900 40px var(--mono);background:linear-gradient(145deg,rgba(57,172,255,.35),rgba(137,102,255,.2));border:2px solid rgba(119,210,255,.55);box-shadow:0 0 35px rgba(46,168,255,.28)}
 .pfp>*{grid-area:1/1}.pfp img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;background:#07101f}
-#profileName{text-align:center;margin:0;font-size:22px;line-height:1.45;font-weight:600;letter-spacing:0;overflow-wrap:anywhere;font-family:"Noto Sans Math","Noto Sans Symbols 2","Segoe UI Symbol","Apple Symbols",Inter,system-ui,sans-serif}
+#profileName{text-align:center;margin:0;font-size:22px}
 .profile-user{display:block;text-align:center;margin-top:8px;color:var(--cyan);font:500 14px var(--mono);overflow-wrap:anywhere}
 .core-card .profile-id{margin:6px 0 0;text-align:center;color:#9db1cc;font:500 12px var(--mono);letter-spacing:1px}
-/* Powered by line */
 .powered{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 0 0;color:var(--cyan);font:500 10px var(--mono);letter-spacing:3px}
 .powered i{width:6px;height:6px;border-radius:50%;background:#42f5b0;box-shadow:0 0 10px #42f5b0}
 #poweredText:after{content:"\258C";margin-left:2px;animation:blink .8s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
-
-/* Quick options that appear when you scroll */
-#quickNav{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:6px;max-width:calc(100% - 20px);padding:7px;overflow-x:auto;border:1px solid rgba(92,167,255,.35);border-radius:16px;background:rgba(7,15,30,.92);box-shadow:0 12px 40px rgba(0,0,0,.45),0 0 30px rgba(37,140,255,.18);transform:translate(-50%,140%);opacity:0;pointer-events:none;transition:transform .5s var(--ease),opacity .4s;scrollbar-width:none}
-#quickNav::-webkit-scrollbar{display:none}
-#quickNav.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-#quickNav a{flex:0 0 auto;padding:9px 12px;border-radius:10px;color:#cfe3fa;font:600 11px var(--mono);white-space:nowrap;transition:background .2s,color .2s}
-#quickNav a:hover,#quickNav a.on{background:rgba(70,229,255,.14);color:var(--cyan)}
+.scroll-reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease),border-color .28s,box-shadow .28s}
+.scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none}}
 
 @media(min-width:700px){
   .wrap{width:min(100% - 56px,1080px)}
-  .navlinks{display:flex}
   .hero{grid-template-columns:1.05fr .95fr;gap:35px;padding:75px 0 48px;min-height:620px}
   .hero-visual{min-height:420px}
   .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid.bots{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .meter-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .section{padding-top:70px}
 }
 @media(max-width:560px){
   .info-row .k{flex-basis:92px;font-size:10px}
@@ -221,13 +209,11 @@ footer b{color:#fff}footer a{color:var(--cyan)}
   .hero{padding-top:42px}
   h1{font-size:clamp(39px,11vw,48px)}
   .core-card{padding:17px}
-  .section-head>span{font-size:8px}
   .channel .btn{padding:8px 9px}
 }
 </style>
 <script>
 document.documentElement.classList.add("pre");
-/* safety: never leave the page hidden if something goes wrong */
 setTimeout(function(){document.documentElement.classList.remove("pre")},5000);
 </script>
 </head>
@@ -243,31 +229,24 @@ setTimeout(function(){document.documentElement.classList.remove("pre")},5000);
   <div class="powered"><i></i><span id="poweredText"></span></div>
   <div class="wrap">
     <nav>
-      <a class="logo" href="#top" aria-label="Bots by Ankit home">AK<b>.</b></a>
-      <div class="navlinks"><a href="#bots">Bots</a><a href="#support">Support</a><a href="#source">Source Code</a><a href="#about">About</a><a href="#botinfo">About Bot</a></div>
+      <a class="logo" href="#" id="logoHome" aria-label="Bots by Ankit home">AK<b>.</b></a>
       <div class="hud"><i></i><span>PORTFOLIO ONLINE</span></div>
       <a class="btn btn-primary btn-small" id="navTelegram" href="https://t.me/ankit_x_x_1" target="_blank" rel="noopener">Telegram ↗</a>
     </nav>
   </div>
 </header>
 
-<nav id="quickNav" aria-label="Quick sections">
-  <a href="#bots">Bots</a>
-  <a href="#support">Support Channel</a>
-  <a href="#source">Source Code</a>
-  <a href="#about">About</a>
-  <a href="#botinfo">About Bot</a>
-</nav>
-
 <div class="wrap">
-<main id="top">
+
+<!-- ================= FRONT PAGE ================= -->
+<main id="home">
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow intro-word">TELEGRAM BOT CREATOR <span>·</span> BUILDS IN PUBLIC</p>
       <h1><span class="intro-word">Useful Telegram</span><span class="intro-word">bots. Built by</span><span class="intro-word"><em>Ankit.</em></span></h1>
       <p class="lead rise-in delay-1">Simple, smart bots made to make everyday tasks easier. Explore my projects, tools and Telegram communities.</p>
       <div class="hero-actions rise-in delay-2">
-        <a class="btn btn-primary" href="#bots">Explore my bots ↗</a>
+        <a class="btn btn-primary" href="#menu">Explore my bots ↗</a>
         <a class="btn btn-outline" id="joinTelegram" href="https://t.me/ankit_x_x_1" target="_blank" rel="noopener">Connect on Telegram</a>
       </div>
       <div class="live-line rise-in delay-3"><span class="live-dot"></span><span class="label">LIVE FEED</span><span id="typed">Loading portfolio activity…</span></div>
@@ -279,76 +258,51 @@ setTimeout(function(){document.documentElement.classList.remove("pre")},5000);
       <span class="float-word w3">BUILD · TEST · DEPLOY</span>
       <div class="core-card">
         <div class="pfp" id="profilePfp"></div>
-        <h2 id="profileName"></h2>
+        <h2 id="profileName" class="fancy"></h2>
         <a class="profile-user" id="profileUser" target="_blank" rel="noopener"></a>
         <p class="profile-id" id="profileId"></p>
       </div>
     </div>
   </section>
 
-  <!-- 1. BOTS -->
-  <section class="section" id="bots">
-    <div class="section-head"><h2>My <em>bots</em></h2><span>ALL MY BOTS</span></div>
-    <div class="grid bots" id="botGrid"></div>
-  </section>
-
-  <!-- 2. SUPPORT CHANNEL -->
-  <section class="section">
-    <div class="grid two">
-      <div class="card">
-        <div class="card-tag"><span>SKILLS / SERVICES</span><span>01—03</span></div>
-        <div class="section-head" style="margin:0"><h2>What I <em>build</em></h2></div>
-        <ul class="feature-list">
-          <li><i class="feature-icon">⚡</i><div><b>Telegram Automation</b><span>Smart bots for everyday use</span></div></li>
-          <li><i class="feature-icon">✦</i><div><b>Useful Tools</b><span>Tools designed to make tasks easier</span></div></li>
-          <li><i class="feature-icon">↗</i><div><b>Bot Updates</b><span>Stay connected for project updates</span></div></li>
-        </ul>
-      </div>
-      <div class="card" id="support">
-        <div class="card-tag"><span>SUPPORT</span><span>JOIN</span></div>
-        <div class="section-head" style="margin:0"><h2>Support <em>channel</em></h2></div>
-        <p class="bio">Need help or want updates? Join my support channel.</p>
-        <div id="channelList" style="width:100%"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. SOURCE CODE -->
-  <section class="section" id="source">
-    <div class="section-head"><h2>Source <em>code</em></h2><span>SELECT A BOT</span></div>
-    <div class="card">
-      <button class="btn btn-primary" id="srcBtn" type="button" aria-expanded="false" aria-controls="srcList" style="align-self:flex-start"><span>&lt;/&gt;</span> Source Code <span class="car">▾</span></button>
-      <p class="bio">Tap Source Code, choose a bot, and my Telegram ID will open.</p>
-      <div class="src-list" id="srcList" hidden></div>
-    </div>
-  </section>
-
-  <!-- 4. ABOUT -->
-  <section class="section" id="about">
-    <div class="section-head"><h2>About <em>me</em></h2><span>TAP TO REVEAL</span></div>
-    <div class="card"><div class="info-list" id="infoList"></div></div>
-  </section>
-
-  <!-- 5. ABOUT BOT -->
-  <section class="section" id="botinfo">
-    <div class="section-head"><h2>About <em>bot</em></h2><span>PROJECT DETAILS</span></div>
-    <div class="grid bots" id="botDetails"></div>
-  </section>
-
-  <section class="section" id="meters">
-    <div class="section-head"><h2>Build <em>metrics</em></h2><span>PORTFOLIO INDICATORS</span></div>
-    <div class="meter-panel">
-      <div class="card-tag"><span>BOT WORKSPACE</span><span>ANKIT / 001</span></div>
-      <div class="meter-grid">
-        <div class="meter"><div class="meter-top"><span>AUTOMATION</span><span>92%</span></div><div class="meter-track"><div class="meter-fill" style="--value:92%"></div></div></div>
-        <div class="meter"><div class="meter-top"><span>RELIABILITY</span><span>96%</span></div><div class="meter-track"><div class="meter-fill" style="--value:96%"></div></div></div>
-        <div class="meter"><div class="meter-top"><span>PERFORMANCE</span><span>88%</span></div><div class="meter-track"><div class="meter-fill" style="--value:88%"></div></div></div>
-        <div class="meter"><div class="meter-top"><span>CREATIVITY</span><span>94%</span></div><div class="meter-track"><div class="meter-fill" style="--value:94%"></div></div></div>
-      </div>
-      <p class="meter-note">PERSONAL PORTFOLIO VISUAL METERS · DECORATIVE INDICATORS</p>
+  <!-- options (appear while scrolling) -->
+  <section class="section" id="menu">
+    <div class="grid two" id="menuGrid">
+      <a class="card opt" href="#bots"><span class="opt-icon">🤖</span><b>Bots</b><i>→</i></a>
+      <a class="card opt" href="#support"><span class="opt-icon">💬</span><b>Support Channel</b><i>→</i></a>
+      <a class="card opt" href="#source"><span class="opt-icon">&lt;/&gt;</span><b>Source Code</b><i>→</i></a>
+      <a class="card opt" href="#about"><span class="opt-icon">👤</span><b>About</b><i>→</i></a>
+      <a class="card opt" href="#botinfo"><span class="opt-icon">ℹ️</span><b>About Bot</b><i>→</i></a>
     </div>
   </section>
 </main>
+
+<!-- ================= OPENED PAGES ================= -->
+<section class="view" id="v-bots" hidden>
+  <div class="view-head"><a class="back" href="#">← Back</a><h2>My <em>bots</em></h2></div>
+  <div class="grid bots" id="botGrid"></div>
+</section>
+
+<section class="view" id="v-support" hidden>
+  <div class="view-head"><a class="back" href="#">← Back</a><h2>Support <em>channel</em></h2></div>
+  <div class="card"><div id="channelList"></div></div>
+</section>
+
+<section class="view" id="v-source" hidden>
+  <div class="view-head"><a class="back" href="#">← Back</a><h2>Source <em>code</em></h2></div>
+  <p class="bio" style="margin:0 0 14px">Select a bot — my Telegram ID will open.</p>
+  <div class="src-list" id="srcList"></div>
+</section>
+
+<section class="view" id="v-about" hidden>
+  <div class="view-head"><a class="back" href="#">← Back</a><h2>About <em>me</em></h2></div>
+  <div class="card"><div class="info-list" id="infoList"></div></div>
+</section>
+
+<section class="view" id="v-botinfo" hidden>
+  <div class="view-head"><a class="back" href="#">← Back</a><h2>About <em>bot</em></h2></div>
+  <div class="grid bots" id="botDetails"></div>
+</section>
 
 <footer>
   <div class="footer-signature"><span class="orbit">↗</span><span class="name">ANKIT</span><span class="orbit">⌁</span></div>
@@ -378,11 +332,14 @@ const BOTS=[
   {display:"𝑵𝑺𝑭𝑾 𝑴𝒆𝒅𝒊𝒂 𝑹𝒆𝒎𝒐𝒗𝒆𝒓",username:"Yutasecurebot",tag:"TELEGRAM · SECURITY",bio:"A Telegram group moderation bot designed to help admins manage unwanted media and keep communities organised.",photo:"yuta-secure.jpg"}
 ];
 
-/* About me rows. r = shown after a tap, v = always visible */
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const P=ME.profile;
 const IDLINK=`<a href="${ME.telegram}" target="_blank" rel="noopener">${ME.handle}</a>`;
+/* r = shown after a tap, v = always visible */
 const INFO=[
-  {k:"Name",r:P.name.replace(/&/g,"&amp;").replace(/</g,"&lt;")},
+  {k:"Name",r:esc(P.name),fancy:true},
   {k:"Username",r:IDLINK},
   {k:"Date of birth",r:IDLINK+" dm mai puch lo"},
   {k:"Age",r:IDLINK+" dm mai puch lo"},
@@ -390,9 +347,6 @@ const INFO=[
   {k:"From",v:"Rajasthan, Jaipur"}
 ];
 
-const $=id=>document.getElementById(id);
-const pad=n=>String(n).padStart(2,"0");
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function avatarMarkup(photo,letter,username){
   const tg=`https://t.me/i/userpic/320/${encodeURIComponent(username)}.jpg`;
   return `<img src="${tg}" alt="" referrerpolicy="no-referrer" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='${esc(photo)}'}else{this.remove()}"><span>${esc(letter)}</span>`;
@@ -406,14 +360,12 @@ function render(){
   $("profileId").textContent="ID: "+P.id;
   document.title=`Bots by ${ME.name}`;
 
-  /* 1. Bots (compact list) */
   $("botGrid").innerHTML=BOTS.map(b=>`
     <a class="card bot-row" href="https://t.me/${encodeURIComponent(b.username)}" target="_blank" rel="noopener">
       <div class="bot-avatar">${avatarMarkup(b.photo,b.display.trim().charAt(0),b.username)}</div>
       <div class="bot-row-info"><b>${esc(b.display)}</b><span class="username">@${esc(b.username)}</span><span class="open-work">Open bot ↗</span></div>
     </a>`).join("");
 
-  /* 2. Support channel */
   $("channelList").innerHTML=CHANNELS.map(c=>`
     <a class="channel" href="https://t.me/${encodeURIComponent(c.username)}" target="_blank" rel="noopener">
       <div class="avatar">${esc(c.display.charAt(0))}</div>
@@ -421,21 +373,18 @@ function render(){
       <span class="btn btn-primary btn-small">Join ↗</span>
     </a>`).join("");
 
-  /* 3. Source code: bot names -> opens my Telegram ID */
   $("srcList").innerHTML=BOTS.map((b,i)=>`
     <a class="src-item" href="${ME.telegram}" target="_blank" rel="noopener">
       <span class="src-n">${pad(i+1)}</span><span class="src-name">${esc(b.display)}</span><small>@${esc(b.username)}</small><b>↗</b>
     </a>`).join("");
 
-  /* 4. About me */
   $("infoList").innerHTML=INFO.map((x,i)=>x.r!==undefined
     ?`<div class="info-row tap" role="button" tabindex="0" aria-expanded="false" data-i="${i}"><span class="k">${esc(x.k)}</span><span class="v hint">Tap to reveal</span><i class="chev">›</i></div>`
     :`<div class="info-row"><span class="k">${esc(x.k)}</span><span class="v">${esc(x.v)}</span></div>`).join("");
 
-  /* 5. About bot (pfp + name + description) */
   $("botDetails").innerHTML=BOTS.map((b,i)=>`
     <a class="card" href="https://t.me/${encodeURIComponent(b.username)}" target="_blank" rel="noopener">
-      <div class="card-tag"><span>${pad(i+1)} · ${esc(b.tag)}</span><span class="live-state">● PROJECT</span></div>
+      <div class="card-tag"><span>${pad(i+1)} · ${esc(b.tag)}</span><span class="live-state">● BOT</span></div>
       <div class="bot-avatar">${avatarMarkup(b.photo,b.display.trim().charAt(0),b.username)}</div>
       <h3>${esc(b.display)}</h3><div class="username">@${esc(b.username)}</div>
       <p class="bio">${esc(b.bio)}</p><span class="open-work">Open bot ↗</span>
@@ -443,19 +392,11 @@ function render(){
 }
 render();
 
-/* Source code button */
-$("srcBtn").addEventListener("click",()=>{
-  const list=$("srcList"),open=list.hidden;
-  list.hidden=!open;
-  $("srcBtn").setAttribute("aria-expanded",String(open));
-  $("srcBtn").querySelector(".car").textContent=open?"▴":"▾";
-});
-
 /* About me: tap to reveal / hide */
 function toggleInfo(row){
   const x=INFO[Number(row.dataset.i)],v=row.querySelector(".v"),open=row.getAttribute("aria-expanded")==="true";
   if(open){v.textContent="Tap to reveal";v.className="v hint";}
-  else{v.innerHTML=x.r;v.className="v shown";}
+  else{v.innerHTML=x.r;v.className="v shown"+(x.fancy?" fancy":"");}
   row.setAttribute("aria-expanded",String(!open));
   row.classList.toggle("open",!open);
 }
@@ -470,32 +411,35 @@ $("infoList").addEventListener("keydown",e=>{
   if(row){e.preventDefault();toggleInfo(row);}
 });
 
-/* Quick options appear after you scroll */
-(function(){
-  const q=$("quickNav");
-  let ticking=false;
-  function check(){q.classList.toggle("show",window.scrollY>260);ticking=false;}
-  window.addEventListener("scroll",()=>{if(!ticking){ticking=true;requestAnimationFrame(check);}},{passive:true});
-  check();
-})();
+/* Pages: front page shows only the options; each option opens its own page */
+const VIEWS=["bots","support","source","about","botinfo"];
+let homeY=0;
+function route(){
+  const id=location.hash.slice(1),isView=VIEWS.includes(id);
+  $("home").hidden=isView;
+  VIEWS.forEach(v=>{$("v-"+v).hidden=(v!==id);});
+  if(isView){window.scrollTo({top:0,behavior:"instant"});}
+  else if(id===""){window.scrollTo({top:homeY,behavior:"instant"});}
+}
+$("menuGrid").addEventListener("click",()=>{homeY=window.scrollY;},true);
+document.querySelectorAll(".back,#logoHome").forEach(a=>a.addEventListener("click",e=>{
+  e.preventDefault();
+  if(location.hash){history.pushState(null,"",location.pathname+location.search);}
+  route();
+}));
+window.addEventListener("hashchange",route);
+route();
 
-/* Sections rise into view while scrolling */
+/* Options rise into view while scrolling */
 const revealTargets=[];
 const revealObserver=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{
     if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}
   });
 },{threshold:.12});
-document.querySelectorAll(".section .card,.meter-panel").forEach(el=>{
-  el.classList.add("scroll-reveal");revealTargets.push(el);
+document.querySelectorAll("#menuGrid .card").forEach((el,i)=>{
+  el.classList.add("scroll-reveal");el.style.transitionDelay=(i*70)+"ms";revealTargets.push(el);
 });
-const revealStyle=document.createElement("style");
-revealStyle.textContent=`
-.scroll-reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s}
-.scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
-@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none}}
-`;
-document.head.appendChild(revealStyle);
 
 /* Live flowing blue particle field. */
 (function(){
@@ -538,7 +482,7 @@ function typeLoop(){
 }
 typeLoop();
 
-/* Snowfall in the background (behind all content). */
+/* Snowfall in the background */
 (function(){
   const c=$("snow"),x=c.getContext("2d");
   let w=0,h=0,dpr=1,fl=[],last=0;
@@ -563,7 +507,7 @@ typeLoop();
   resize();window.addEventListener("resize",resize,{passive:true});requestAnimationFrame(draw);
 })();
 
-/* Top line: POWERED BY ANKIT types in, stays, goes away, repeats. */
+/* POWERED BY ANKIT */
 (function(){
   const el=$("poweredText"),T="POWERED BY ANKIT";let i=0,del=false;
   function tick(){
@@ -574,11 +518,9 @@ typeLoop();
   tick();
 })();
 
-/* ===== Opening sequence (same idea as the reference video) =====
-   1) 3D words fly in with blur and settle into the heading (CSS)
-   2) flying letters / button shapes zoom past
-   3) fireworks burst around the profile card
-   4) a blue light wave sweeps across the page */
+/* ===== Opening sequence (like the reference video) =====
+   thick 3D words fly in -> letters / shapes zoom past with light streaks ->
+   fireworks around the profile card -> blue light wave sweeps across */
 function spawnDebris(w,h){
   const chars=["b","y","u","s","T","k","B","t"],pills=["Telegram","Explore my bots","Connect"];
   for(let i=0;i<16;i++){
@@ -612,10 +554,10 @@ function introFx(){
 
   const palette={o:["255,176,72","255,214,128","255,128,64"],c:["70,229,255","120,175,255","190,150,255"]};
   const shows=[
-    {t:2700,dx:0,dy:0,k:"o"},{t:3100,dx:-120,dy:-60,k:"c"},{t:3500,dx:110,dy:40,k:"o"},
-    {t:3900,dx:-60,dy:90,k:"c"},{t:4300,dx:40,dy:-100,k:"o"}
+    {t:2800,dx:0,dy:0,k:"o"},{t:3200,dx:-120,dy:-60,k:"c"},{t:3600,dx:110,dy:40,k:"o"},
+    {t:4000,dx:-60,dy:90,k:"c"},{t:4400,dx:40,dy:-100,k:"o"}
   ];
-  const WAVE_START=4800,WAVE_LEN=3400,END=8600;
+  const WAVE_START=4900,WAVE_LEN=3400,END=8700;
   let parts=[],flashes=[],fired=0;
   const start=performance.now();let last=start;
 
@@ -629,6 +571,17 @@ function introFx(){
       parts.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:0,max:60+Math.random()*50,r:1+Math.random()*1.4,c:cols[(Math.random()*cols.length)|0]});
     }
     flashes.push({x:cx,y:cy,life:0});
+  }
+
+  function streaks(t){
+    const p=(t-500)/1500;
+    for(let i=0;i<3;i++){
+      const y=h*(.25+i*.22),x=-w*.3+(w*1.6)*((p+i*.2)%1);
+      const g=ctx.createLinearGradient(x-260,y+60,x+260,y-60);
+      g.addColorStop(0,"rgba(120,100,255,0)");g.addColorStop(.5,"rgba(140,150,255,.3)");g.addColorStop(1,"rgba(120,100,255,0)");
+      ctx.strokeStyle=g;ctx.lineWidth=3;ctx.lineCap="round";
+      ctx.beginPath();ctx.moveTo(x-260,y+60);ctx.lineTo(x+260,y-60);ctx.stroke();
+    }
   }
 
   function ribbon(wt,now){
@@ -665,8 +618,9 @@ function introFx(){
   function frame(now){
     const t=now-start,dt=Math.min(3,(now-last)/16.67||1);last=now;
     ctx.clearRect(0,0,w,h);
-    while(fired<shows.length&&t>=shows[fired].t){const s=shows[fired];burst(s.dx,s.dy,s.k);fired++;}
     ctx.globalCompositeOperation="lighter";
+    if(t>500&&t<2000)streaks(t);
+    while(fired<shows.length&&t>=shows[fired].t){const s=shows[fired];burst(s.dx,s.dy,s.k);fired++;}
     for(const f of flashes){
       f.life+=dt;const a=1-f.life/14;
       if(a>0){ctx.beginPath();ctx.arc(f.x,f.y,10+f.life*5,0,6.283);ctx.fillStyle="rgba(255,255,255,"+(a*.35)+")";ctx.fill();}
@@ -693,12 +647,12 @@ function introFx(){
   requestAnimationFrame(frame);
 }
 
-/* Start the page sequence */
 function startPage(){
   document.documentElement.classList.remove("pre");
   document.documentElement.classList.add("js-ready");
   revealTargets.forEach(el=>revealObserver.observe(el));
-  try{introFx();}catch(err){}
+  /* play the opening only on the front page */
+  if(!VIEWS.includes(location.hash.slice(1))){try{introFx();}catch(err){}}
 }
 startPage();
 </script>
