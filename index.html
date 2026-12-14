@@ -116,7 +116,7 @@ h1 em{font-style:normal;text-shadow:none;color:transparent;background:linear-gra
 .chev{color:var(--cyan);font-style:normal;font-size:18px;transition:transform .25s}
 .info-row.open .chev{transform:rotate(90deg)}
 /* name font: no forced bold / custom font so the phone's own fallback fonts draw every symbol */
-.fancy{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;font-weight:400;font-synthesis:none;letter-spacing:normal;line-height:1.8}
+.fancy{line-height:1.5}
 
 /* Front page options */
 .opt{flex-direction:row;align-items:center;gap:14px;padding:18px}
@@ -170,9 +170,7 @@ footer b{color:#fff}footer a{color:var(--cyan)}
 .spark{position:fixed;bottom:26px;z-index:-1;pointer-events:none;font-size:30px;color:rgba(190,215,255,.55);animation:twinkle 3.4s ease-in-out infinite}
 .spark.s1{right:4%}.spark.s2{left:4%;animation-delay:-1.7s}
 @keyframes twinkle{50%{opacity:.25;transform:scale(.8) rotate(20deg)}}
-@media(prefers-reduced-motion:reduce){
-  .js-ready h1 .intro-word,.js-ready .eyebrow.intro-word,.js-ready .rise-in{animation-duration:.01s;animation-delay:0s!important}
-}
+
 
 .edge-ring{position:fixed;inset:0;z-index:900;pointer-events:none;overflow:hidden;padding:3px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude}
 .edge-ring:before{content:"";position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;background:conic-gradient(from 0deg,transparent 0 62%,rgba(37,140,255,.25) 72%,rgba(37,140,255,.7) 90%,#2f9bff 99%,transparent 100%);animation:edgeSpin 6s linear infinite;will-change:transform}
@@ -181,7 +179,7 @@ footer b{color:#fff}footer a{color:var(--cyan)}
 
 .pfp{display:grid;place-items:center;width:108px;height:108px;margin:6px auto 16px;border-radius:50%;overflow:hidden;color:#e9fbff;font:900 40px var(--mono);background:linear-gradient(145deg,rgba(57,172,255,.35),rgba(137,102,255,.2));border:2px solid rgba(119,210,255,.55);box-shadow:0 0 35px rgba(46,168,255,.28)}
 .pfp>*{grid-area:1/1}.pfp img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;background:#07101f}
-#profileName{text-align:center;margin:0;font-size:22px}
+#profileName{text-align:center;margin:0;font-size:26px;letter-spacing:1px}
 .profile-user{display:block;text-align:center;margin-top:8px;color:var(--cyan);font:500 14px var(--mono);overflow-wrap:anywhere}
 .core-card .profile-id{margin:6px 0 0;text-align:center;color:#9db1cc;font:500 12px var(--mono);letter-spacing:1px}
 .powered{display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 0 0;color:var(--cyan);font:500 10px var(--mono);letter-spacing:3px}
@@ -190,7 +188,7 @@ footer b{color:#fff}footer a{color:var(--cyan)}
 @keyframes blink{50%{opacity:0}}
 .scroll-reveal{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ease),transform .8s var(--ease),border-color .28s,box-shadow .28s}
 .scroll-reveal.is-visible{opacity:1;transform:translateY(0)}
-@media(prefers-reduced-motion:reduce){.scroll-reveal{opacity:1;transform:none;transition:none}}
+
 
 @media(min-width:700px){
   .wrap{width:min(100% - 56px,1080px)}
@@ -267,11 +265,11 @@ setTimeout(function(){document.documentElement.classList.remove("pre")},5000);
 
   <!-- options (appear while scrolling) -->
   <section class="section" id="menu">
-    <div class="grid two" id="menuGrid">
+    <div class="grid" id="menuGrid">
       <a class="card opt" href="#bots"><span class="opt-icon">🤖</span><b>Bots</b><i>→</i></a>
       <a class="card opt" href="#support"><span class="opt-icon">💬</span><b>Support Channel</b><i>→</i></a>
       <a class="card opt" href="#source"><span class="opt-icon">&lt;/&gt;</span><b>Source Code</b><i>→</i></a>
-      <a class="card opt" href="#about"><span class="opt-icon">👤</span><b>About</b><i>→</i></a>
+      <a class="card opt" href="#about"><span class="opt-icon">👤</span><b>About Me</b><i>→</i></a>
       <a class="card opt" href="#botinfo"><span class="opt-icon">ℹ️</span><b>About Bot</b><i>→</i></a>
     </div>
   </section>
@@ -318,8 +316,8 @@ setTimeout(function(){document.documentElement.classList.remove("pre")},5000);
 const ME={
   name:"Ankit",
   telegram:"https://t.me/ankit_x_x_1",
-  handle:"@ankit_x_x_1",
-  profile:{name:"𝀚゙ 𝑨 𝑵 𝑲 𝑰 𝑻︩︪𑜼⤸⃜𓂃ֶָ֢° 🤍ˎ˗",username:"Ankit_x_x_1",id:"8485299821"}
+  handle:"t.me/ankit_x_x_1",
+  profile:{name:"- 𝐀𝐍𝐊𝐈𝐓 🇾🇪",username:"Ankit_x_x_1",id:"8485299821"}
 };
 
 const CHANNELS=[
@@ -329,7 +327,8 @@ const CHANNELS=[
 const BOTS=[
   {display:"𝐅𝐑𝐎𝐍𝐓 𝐌𝐄𝐃𝐈𝐀 <||>",username:"Name_style_maker_bot",tag:"TELEGRAM · STYLE",bio:"Make your name stylish ✨ Tons of unique designs, cool fonts & symbols, and ready-made bios.",photo:"name-style.jpg"},
   {display:"⌁ ᖴ ᴜ s ꭵ ꭷ и",username:"Groupsecurity_xbot",tag:"TELEGRAM · GROUPS",bio:"Fusion is a group management bot that helps keep your group clean, safe and organised.",photo:"group-security.jpg"},
-  {display:"𝑵𝑺𝑭𝑾 𝑴𝒆𝒅𝒊𝒂 𝑹𝒆𝒎𝒐𝒗𝒆𝒓",username:"Yutasecurebot",tag:"TELEGRAM · SECURITY",bio:"A Telegram group moderation bot designed to help admins manage unwanted media and keep communities organised.",photo:"yuta-secure.jpg"}
+  {display:"𝑵𝑺𝑭𝑾 𝑴𝒆𝒅𝒊𝒂 𝑹𝒆𝒎𝒐𝒗𝒆𝒓",username:"Yutasecurebot",tag:"TELEGRAM · SECURITY",bio:"A Telegram group moderation bot designed to help admins manage unwanted media and keep communities organised.",photo:"yuta-secure.jpg"},
+  {display:"˹ᴢᴏʏᴀ ꭙ мυѕιᴄ˼ !",username:"Zoyamusic_xbot",tag:"TELEGRAM · MUSIC",bio:"A music bot for your group voice chats: play songs in VC, auto play, and playlists, all in one place.",photo:"zoya-music.jpg"}
 ];
 
 const $=id=>document.getElementById(id);
@@ -343,8 +342,8 @@ const INFO=[
   {k:"Username",r:IDLINK},
   {k:"Date of birth",r:IDLINK+" dm mai puch lo"},
   {k:"Age",r:IDLINK+" dm mai puch lo"},
-  {k:"Education",v:"Class 11th (PCM)"},
-  {k:"From",v:"Rajasthan, Jaipur"}
+  {k:"Education",r:"Class 11th (PCM)"},
+  {k:"From",r:"Rajasthan, Jaipur"}
 ];
 
 function avatarMarkup(photo,letter,username){
@@ -356,26 +355,26 @@ function render(){
   $("footerTelegram").textContent=ME.handle;
   $("profilePfp").innerHTML=`<img src="https://t.me/i/userpic/320/${encodeURIComponent(P.username)}.jpg" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span>A</span>`;
   $("profileName").textContent=P.name;
-  $("profileUser").textContent="@"+P.username;$("profileUser").href="https://t.me/"+P.username;
+  $("profileUser").textContent="t.me/"+P.username.toLowerCase();$("profileUser").href="https://t.me/"+P.username;
   $("profileId").textContent="ID: "+P.id;
   document.title=`Bots by ${ME.name}`;
 
   $("botGrid").innerHTML=BOTS.map(b=>`
     <a class="card bot-row" href="https://t.me/${encodeURIComponent(b.username)}" target="_blank" rel="noopener">
       <div class="bot-avatar">${avatarMarkup(b.photo,b.display.trim().charAt(0),b.username)}</div>
-      <div class="bot-row-info"><b>${esc(b.display)}</b><span class="username">@${esc(b.username)}</span><span class="open-work">Open bot ↗</span></div>
+      <div class="bot-row-info"><b>${esc(b.display)}</b><span class="username">t.me/${esc(b.username)}</span><span class="open-work">Open bot ↗</span></div>
     </a>`).join("");
 
   $("channelList").innerHTML=CHANNELS.map(c=>`
     <a class="channel" href="https://t.me/${encodeURIComponent(c.username)}" target="_blank" rel="noopener">
       <div class="avatar">${esc(c.display.charAt(0))}</div>
-      <div class="channel-info"><b>${esc(c.display)}</b><small>@${esc(c.username)}</small></div>
+      <div class="channel-info"><b>${esc(c.display)}</b><small>t.me/${esc(c.username)}</small></div>
       <span class="btn btn-primary btn-small">Join ↗</span>
     </a>`).join("");
 
   $("srcList").innerHTML=BOTS.map((b,i)=>`
     <a class="src-item" href="${ME.telegram}" target="_blank" rel="noopener">
-      <span class="src-n">${pad(i+1)}</span><span class="src-name">${esc(b.display)}</span><small>@${esc(b.username)}</small><b>↗</b>
+      <span class="src-n">${pad(i+1)}</span><span class="src-name">${esc(b.display)}</span><small>t.me/${esc(b.username)}</small><b>↗</b>
     </a>`).join("");
 
   $("infoList").innerHTML=INFO.map((x,i)=>x.r!==undefined
@@ -386,7 +385,7 @@ function render(){
     <a class="card" href="https://t.me/${encodeURIComponent(b.username)}" target="_blank" rel="noopener">
       <div class="card-tag"><span>${pad(i+1)} · ${esc(b.tag)}</span><span class="live-state">● BOT</span></div>
       <div class="bot-avatar">${avatarMarkup(b.photo,b.display.trim().charAt(0),b.username)}</div>
-      <h3>${esc(b.display)}</h3><div class="username">@${esc(b.username)}</div>
+      <h3>${esc(b.display)}</h3><div class="username">t.me/${esc(b.username)}</div>
       <p class="bio">${esc(b.bio)}</p><span class="open-work">Open bot ↗</span>
     </a>`).join("");
 }
@@ -542,7 +541,6 @@ function spawnDebris(w,h){
   }
 }
 function introFx(){
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const c=$("fx"),ctx=c.getContext("2d");
   let w=0,h=0,dpr=1;
   function size(){
