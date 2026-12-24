@@ -8,7 +8,7 @@
 <title>Bots by Arvik</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#050914;--panel:rgba(10,20,40,.78);--panel2:rgba(9,18,35,.92);
@@ -209,6 +209,16 @@ footer b{color:#fff}footer a{color:var(--cyan)}
   .core-card{padding:17px}
   .channel .btn{padding:8px 9px}
 }
+
+/* DEVELOPER hero */
+.hero{min-height:0;padding-top:28px;align-content:start}
+.dev{grid-column:1/-1;margin:0;line-height:0;letter-spacing:0}
+.dev svg{width:100%;height:auto;overflow:visible}
+.dev text{font:300px Anton,Impact,"Roboto Condensed",sans-serif;fill:none;stroke:#f3f7ff;stroke-width:2px;vector-effect:non-scaling-stroke}
+.hello{margin:0;font-size:22px;font-weight:700}
+.hello strong{display:block;width:fit-content;margin-top:6px;padding:4px 14px;background:#f3f7ff;color:#050914;font:400 clamp(52px,9vw,96px)/1.1 Anton,Impact,sans-serif}
+@media(max-width:699px){.hero-visual{order:1}.hero-copy{order:2}}
+@media(min-width:700px){.hero{padding:40px 0 48px;min-height:0}.hero-visual{min-height:380px}}
 </style>
 <script>
 document.documentElement.classList.add("pre");
@@ -239,9 +249,10 @@ setTimeout(function(){document.documentElement.classList.remove("pre")},5000);
 <!-- ================= FRONT PAGE ================= -->
 <main id="home">
   <section class="hero">
+    <h1 class="dev rise-in"><svg viewBox="0 0 1000 270" role="img" aria-label="Developer"><text x="4" y="250" textLength="992" lengthAdjust="spacingAndGlyphs">DEVELOPER</text></svg></h1>
     <div class="hero-copy">
       <p class="eyebrow intro-word">TELEGRAM BOT CREATOR <span>·</span> BUILDS IN PUBLIC</p>
-      <h1><span class="intro-word">Useful Telegram</span><span class="intro-word">bots. Built by</span><span class="intro-word"><em>Arvik.</em></span></h1>
+      <p class="hello rise-in delay-1">Hello, I’m<strong>ARVIK.</strong></p>
       <p class="lead rise-in delay-1">Simple, smart bots made to make everyday tasks easier. Explore my projects, tools and Telegram communities.</p>
       <div class="hero-actions rise-in delay-2">
         <a class="btn btn-primary" href="#menu">Explore my bots ↗</a>
@@ -317,7 +328,7 @@ const ME={
   name:"Arvik",
   telegram:"https://t.me/x_arvik",
   handle:"t.me/x_arvik",
-  profile:{name:".𝁘ໍ 𝚲𝐑𝐕𝐢𝐊 ~ | 𓂃•",username:"x_arvik",id:"8485299821"}
+  profile:{name:"Arvik",username:"x_arvik",id:"8485299821"}
 };
 
 const CHANNELS=[
