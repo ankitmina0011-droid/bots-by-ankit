@@ -219,6 +219,23 @@ footer b{color:#fff}footer a{color:var(--cyan)}
 .hello strong{display:block;width:fit-content;margin-top:6px;padding:4px 14px;background:#f3f7ff;color:#050914;font:400 clamp(52px,9vw,96px)/1.1 Anton,Impact,sans-serif}
 @media(max-width:699px){.hero-visual{order:1}.hero-copy{order:2}}
 @media(min-width:700px){.hero{padding:40px 0 48px;min-height:0}.hero-visual{min-height:380px}}
+.dev text{stroke:url(#rg);animation:devBlink 2.4s ease-in-out infinite}
+@keyframes devBlink{0%,100%{opacity:1;filter:hue-rotate(0deg)}25%{opacity:.35}50%{opacity:1;filter:hue-rotate(180deg)}75%{opacity:.35}}
+.hero-visual .core-card{background:none;border:0;box-shadow:none;padding:0}
+.hero-visual .pfp{width:min(68vw,300px);height:min(68vw,300px);margin:0 auto;font-size:80px;border:6px solid #f3f7ff}
+.hero-visual .pfp img{filter:grayscale(1) contrast(1.05)}
+.badge{position:relative;z-index:2;display:block;width:fit-content;margin:-20px auto 14px;padding:7px 16px;background:#050914;border:1px solid #f3f7ff;font:500 12px var(--mono)}
+
+/* multicolour blink */
+.dev text{animation:devColor 3s linear infinite}
+@keyframes devColor{0%,100%{stroke:#46e5ff;opacity:1}10%{opacity:.35}20%{stroke:#9872ff;opacity:1}30%{opacity:.35}40%{stroke:#ff4fd8;opacity:1}50%{opacity:.35}60%{stroke:#ffb347;opacity:1}70%{opacity:.35}80%{stroke:#42f5b0;opacity:1}90%{opacity:.35}}
+/* big round photo, no card */
+.core-card{background:none;border:0;box-shadow:none;animation:none;padding:0}
+.orbit-ring,.float-word{display:none}
+.pfp{width:min(68vw,300px);height:min(68vw,300px);margin:0 auto;border:8px solid #f3f7ff;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.pfp img{filter:grayscale(1)}
+.core-card:after{content:"Builds in public";position:absolute;left:50%;top:calc(min(68vw,300px) - 30px);transform:translateX(-50%);z-index:2;white-space:nowrap;padding:5px 14px;background:#050914;color:#fff;font-size:12px;font-weight:800}
+#profileName{margin-top:20px}
 </style>
 <script>
 document.documentElement.classList.add("pre");
@@ -249,7 +266,7 @@ setTimeout(function(){document.documentElement.classList.remove("pre")},5000);
 <!-- ================= FRONT PAGE ================= -->
 <main id="home">
   <section class="hero">
-    <h1 class="dev rise-in"><svg viewBox="0 0 1000 270" role="img" aria-label="Developer"><text x="4" y="250" textLength="992" lengthAdjust="spacingAndGlyphs">DEVELOPER</text></svg></h1>
+    <h1 class="dev rise-in"><svg viewBox="0 0 1000 270" role="img" aria-label="Developer"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#ff3d81"/><stop offset=".25" stop-color="#ffb52e"/><stop offset=".5" stop-color="#42f5b0"/><stop offset=".75" stop-color="#46e5ff"/><stop offset="1" stop-color="#a06bff"/></linearGradient></defs><text x="4" y="250" textLength="992" lengthAdjust="spacingAndGlyphs">DEVELOPER</text></svg></h1>
     <div class="hero-copy">
       <p class="eyebrow intro-word">TELEGRAM BOT CREATOR <span>·</span> BUILDS IN PUBLIC</p>
       <p class="hello rise-in delay-1">Hello, I’m<strong>ARVIK.</strong></p>
@@ -267,6 +284,7 @@ setTimeout(function(){document.documentElement.classList.remove("pre")},5000);
       <span class="float-word w3">BUILD · TEST · DEPLOY</span>
       <div class="core-card">
         <div class="pfp" id="profilePfp"></div>
+        <span class="badge">Builds in public</span>
         <h2 id="profileName" class="fancy"></h2>
         <a class="profile-user" id="profileUser" target="_blank" rel="noopener"></a>
         <p class="profile-id" id="profileId"></p>
@@ -328,7 +346,7 @@ const ME={
   name:"Arvik",
   telegram:"https://t.me/x_arvik",
   handle:"t.me/x_arvik",
-  profile:{name:"Arvik",username:"x_arvik",id:"8485299821"}
+  profile:{name:"Arvik",username:"x_arvik",id:"6557792617"}
 };
 
 const CHANNELS=[
