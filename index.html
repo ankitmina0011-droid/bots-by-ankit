@@ -214,28 +214,11 @@ footer b{color:#fff}footer a{color:var(--cyan)}
 .hero{min-height:0;padding-top:28px;align-content:start}
 .dev{grid-column:1/-1;margin:0;line-height:0;letter-spacing:0}
 .dev svg{width:100%;height:auto;overflow:visible}
-.dev text{font:300px Anton,Impact,"Roboto Condensed",sans-serif;fill:none;stroke:#f3f7ff;stroke-width:2px;vector-effect:non-scaling-stroke}
-.hello{margin:0;font-size:22px;font-weight:700}
-.hello strong{display:block;width:fit-content;margin-top:6px;padding:4px 14px;background:#f3f7ff;color:#050914;font:400 clamp(52px,9vw,96px)/1.1 Anton,Impact,sans-serif}
-@media(max-width:699px){.hero-visual{order:1}.hero-copy{order:2}}
+.dev text{font:300px Anton,Impact,"Roboto Condensed",sans-serif;fill:none;stroke:url(#devFlow);stroke-width:4.5px;vector-effect:non-scaling-stroke}
+.hero-visual{order:1}.hero-copy{order:2}
 @media(min-width:700px){.hero{padding:40px 0 48px;min-height:0}.hero-visual{min-height:380px}}
-.dev text{stroke:url(#rg);animation:devBlink 2.4s ease-in-out infinite}
-@keyframes devBlink{0%,100%{opacity:1;filter:hue-rotate(0deg)}25%{opacity:.35}50%{opacity:1;filter:hue-rotate(180deg)}75%{opacity:.35}}
-.hero-visual .core-card{background:none;border:0;box-shadow:none;padding:0}
-.hero-visual .pfp{width:min(68vw,300px);height:min(68vw,300px);margin:0 auto;font-size:80px;border:6px solid #f3f7ff}
-.hero-visual .pfp img{filter:grayscale(1) contrast(1.05)}
-.badge{position:relative;z-index:2;display:block;width:fit-content;margin:-20px auto 14px;padding:7px 16px;background:#050914;border:1px solid #f3f7ff;font:500 12px var(--mono)}
 
-/* multicolour blink */
-.dev text{animation:devColor 3s linear infinite}
-@keyframes devColor{0%,100%{stroke:#46e5ff;opacity:1}10%{opacity:.35}20%{stroke:#9872ff;opacity:1}30%{opacity:.35}40%{stroke:#ff4fd8;opacity:1}50%{opacity:.35}60%{stroke:#ffb347;opacity:1}70%{opacity:.35}80%{stroke:#42f5b0;opacity:1}90%{opacity:.35}}
-/* big round photo, no card */
-.core-card{background:none;border:0;box-shadow:none;animation:none;padding:0}
-.orbit-ring,.float-word{display:none}
-.pfp{width:min(68vw,300px);height:min(68vw,300px);margin:0 auto;border:8px solid #f3f7ff;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.pfp img{filter:grayscale(1)}
-.core-card:after{content:"Builds in public";position:absolute;left:50%;top:calc(min(68vw,300px) - 30px);transform:translateX(-50%);z-index:2;white-space:nowrap;padding:5px 14px;background:#050914;color:#fff;font-size:12px;font-weight:800}
-#profileName{margin-top:20px}
+
 </style>
 <script>
 document.documentElement.classList.add("pre");
@@ -266,10 +249,9 @@ setTimeout(function(){document.documentElement.classList.remove("pre")},5000);
 <!-- ================= FRONT PAGE ================= -->
 <main id="home">
   <section class="hero">
-    <h1 class="dev rise-in"><svg viewBox="0 0 1000 270" role="img" aria-label="Developer"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#ff3d81"/><stop offset=".25" stop-color="#ffb52e"/><stop offset=".5" stop-color="#42f5b0"/><stop offset=".75" stop-color="#46e5ff"/><stop offset="1" stop-color="#a06bff"/></linearGradient></defs><text x="4" y="250" textLength="992" lengthAdjust="spacingAndGlyphs">DEVELOPER</text></svg></h1>
+    <h1 class="dev rise-in"><svg viewBox="0 0 1000 270" role="img" aria-label="Developer"><defs><linearGradient id="devFlow" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="0" y1="270" x2="4000" y2="-810"><stop offset="0" stop-color="#46e5ff"/><stop offset="0.333" stop-color="#4f8cff"/><stop offset="0.667" stop-color="#9872ff"/><stop offset="1" stop-color="#46e5ff"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="4000 -1080" dur="8s" repeatCount="indefinite"/></linearGradient></defs><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#ff3d81"/><stop offset=".25" stop-color="#ffb52e"/><stop offset=".5" stop-color="#42f5b0"/><stop offset=".75" stop-color="#46e5ff"/><stop offset="1" stop-color="#a06bff"/></linearGradient></defs><text x="4" y="250" textLength="992" lengthAdjust="spacingAndGlyphs">DEVELOPER</text></svg></h1>
     <div class="hero-copy">
-      <p class="eyebrow intro-word">TELEGRAM BOT CREATOR <span>·</span> BUILDS IN PUBLIC</p>
-      <p class="hello rise-in delay-1">Hello, I’m<strong>ARVIK.</strong></p>
+      <p class="eyebrow intro-word">TELEGRAM BOT CREATOR</p>
       <p class="lead rise-in delay-1">Simple, smart bots made to make everyday tasks easier. Explore my projects, tools and Telegram communities.</p>
       <div class="hero-actions rise-in delay-2">
         <a class="btn btn-primary" href="#menu">Explore my bots ↗</a>
@@ -284,7 +266,6 @@ setTimeout(function(){document.documentElement.classList.remove("pre")},5000);
       <span class="float-word w3">BUILD · TEST · DEPLOY</span>
       <div class="core-card">
         <div class="pfp" id="profilePfp"></div>
-        <span class="badge">Builds in public</span>
         <h2 id="profileName" class="fancy"></h2>
         <a class="profile-user" id="profileUser" target="_blank" rel="noopener"></a>
         <p class="profile-id" id="profileId"></p>
